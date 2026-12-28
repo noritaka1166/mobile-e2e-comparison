@@ -61,4 +61,4 @@ This is the initial evaluation backlog, not a feature matrix or a statement of s
 
 Each tool/criterion/platform combination should eventually have a record with: criterion ID, framework and version, platform/device, support classification, verification state, date, source URL, reproduction path, observed result, and caveats. An unsupported claim must have evidence; an untested combination remains unknown.
 
-The Appium, Maestro, Mobilewright and e2e baseline takes priority over later candidates. No result has been assigned as of the initial draft.
+The Appium, Maestro, Mobilewright and e2e baseline takes priority over later candidates. See the [P0 documentation review](feature-comparison.md) for the initial comparison. Device results remain pending.
