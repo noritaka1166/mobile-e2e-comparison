@@ -8,14 +8,14 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 
 ## 比較対象
 
-| フレームワーク | 優先度 | 評価状況 |
-| --- | --- | --- |
-| [Appium](https://appium.io/) | 初期 | 未着手 |
-| [Maestro](https://maestro.dev/) | 初期 | 未着手 |
-| [Mobilewright](https://mobilewright.dev/) | 初期 | 未着手 |
-| [e2e](https://github.com/e2e-inc/e2e) | 初期 | 未着手 |
-| [Airtest](https://github.com/AirtestProject/Airtest) | 後続 | 未着手 |
-| [Midscene.js](https://github.com/web-infra-dev/midscene) | 後続 | 未着手 |
+| フレームワーク | 公式ドキュメント | GitHub | 優先度 | 評価状況 |
+| --- | --- | --- | --- | --- |
+| [Appium](https://appium.io/) | [ガイド](https://appium.io/docs/en/latest/) | [appium/appium](https://github.com/appium/appium) | 初期 | 未着手 |
+| [Maestro](https://maestro.dev/) | [ガイド](https://docs.maestro.dev/) | [mobile-dev-inc/maestro](https://github.com/mobile-dev-inc/maestro) | 初期 | 未着手 |
+| [Mobilewright](https://mobilewright.dev/) | [ガイド](https://mobilewright.dev/docs/) | [mobile-next/mobilewright](https://github.com/mobile-next/mobilewright) | 初期 | 未着手 |
+| [e2e](https://e2e.com/) | [ガイド](https://e2e.com/docs) | [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | 初期 | 未着手 |
+| [Airtest](https://airtest.netease.com/) | [ガイド](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | 後続 | 未着手 |
+| [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | 後続 | 未着手 |
 
 対応機能や性能は今後検証します。現時点で実測結果はありません。
 
