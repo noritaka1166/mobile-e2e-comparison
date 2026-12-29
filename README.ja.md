@@ -17,7 +17,7 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 | [Airtest](https://airtest.netease.com/) | [ガイド](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | 後続 | 未着手 |
 | [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | 後続 | 未着手 |
 
-初期4ツールは公式資料をもとに比較しました。仮想端末での動作確認は[S01](docs/s01-smoke.md)、[S02〜S05](docs/scenario-smoke.md)、[S06〜S08・S16](docs/controls-smoke.md)、[S10の画面サイズ別検証](docs/display-smoke.md)にまとめています。性能測定は未実施です。
+初期4ツールは公式資料をもとに比較しました。仮想端末での動作確認は[S01](docs/s01-smoke.md)、[S02〜S05](docs/scenario-smoke.md)、[S06〜S08・S16](docs/controls-smoke.md)、[S10の画面サイズ別検証](docs/display-smoke.md)にまとめています。[S04の予備測定](docs/s04-pilot.md)では、コマンドの実行時間とリトライなしの成否を集計しました。本測定は未実施です。
 
 ## ドキュメント
 

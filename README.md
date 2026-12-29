@@ -17,7 +17,7 @@ The goal is to help developers choose a framework based on its capabilities, rel
 | [Airtest](https://airtest.netease.com/) | [Guide](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | Later | Not started |
 | [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | Later | Not started |
 
-Inclusion does not imply that a framework supports every platform or feature. The feature matrix covers documentation only. See [S01](docs/s01-smoke.md), [S02–S05](docs/scenario-smoke.md), [S06–S08 and S16](docs/controls-smoke.md) and [S10](docs/display-smoke.md) for emulator and Simulator checks. Performance benchmarks are pending.
+Inclusion does not imply that a framework supports every platform or feature. The feature matrix covers documentation only. See [S01](docs/s01-smoke.md), [S02–S05](docs/scenario-smoke.md), [S06–S08 and S16](docs/controls-smoke.md) and [S10](docs/display-smoke.md) for emulator and Simulator checks. The [S04 pilot](docs/s04-pilot.md) reports command times and first-attempt outcomes. Full performance benchmarks are pending.
 
 ## Comparison
 

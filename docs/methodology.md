@@ -55,3 +55,9 @@ Use framework-native reports and a common aggregation format where available. Re
 Publish versioned comparative reports, including unsupported, unknown, blocked and failed cases. Do not calculate an overall winner from unweighted feature counts. Recommendations should be use-case-specific.
 
 The initial protocol is a proposal, not a completed benchmark. Adjust it through documented changes before recording results.
+
+## S04 command-time pilot
+
+For the first PERF-02 pilot, [run five rounds](../scripts/pilot.mjs) on one dedicated booted device per OS. Use fixture seeds 0 through 4 in order, rotating the starting framework by one each round. Keep Appium server and device services running. Start a fresh runner per attempt, stop the app process and retain installed data. No retries or warm-ups. Use Node hrtime from just before spawning the scenario shell through exit, including fixture reads, reset, logging, runner, session, app launch, assertions and teardown. Exclude installation, build, device boot and server startup. This measures command cost only. Record every attempt, abort on missing completion status, and inspect failures before interpreting results. Report successful durations separately. Delay, order and cache state vary together in this pilot.
+
+The Android isolation check uses a new read-only boot per tool after observing driver failures in the shared pilot. Run five consecutive seeds for each framework in the original first-round order. Record position 1 for a single-tool round and store these samples separately. Changes to order and service state prevent a causal attribution.
