@@ -2,7 +2,7 @@
 
 [Scenario inventory](benchmark-app.md) · [Shared fixture](../apps/fixtures/baseline-v1.json) · [Measurement protocol](methodology.md)
 
-[Native implementations](../apps/README.md) for the ten P0 scenarios. Framework checks are **not evaluated** on both platforms. No external accounts, network services, AI models or test framework SDKs are required by the app.
+[Native implementations](../apps/README.md) for the ten P0 scenarios. See the [S01 smoke report](s01-smoke.md) for login checks. Other framework scenarios are **not evaluated**. No external accounts, network services, AI models or test framework SDKs are required by the app.
 
 ## Build and reset
 

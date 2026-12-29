@@ -17,7 +17,7 @@ The goal is to help developers choose a framework based on its capabilities, rel
 | [Airtest](https://airtest.netease.com/) | [Guide](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | Later | Not started |
 | [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | Later | Not started |
 
-Inclusion does not imply that a framework supports every platform or feature. The initial review covers documentation only. Device tests and benchmarks have not been run.
+Inclusion does not imply that a framework supports every platform or feature. The feature matrix covers documentation only. See the [S01 smoke report](docs/s01-smoke.md) for separate emulator and Simulator checks. Performance benchmarks are pending.
 
 ## Comparison
 
@@ -27,6 +27,7 @@ Inclusion does not imply that a framework supports every platform or feature. Th
 - [Benchmark app and scenarios](docs/benchmark-app.md)
 - [Native app design and P0 acceptance checks](docs/baseline-v1.md)
 - [Build and run the native apps](apps/README.md)
+- [S01 login tests](tests/README.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Roadmap

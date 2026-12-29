@@ -1,0 +1,27 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp
+- tapOn:
+    id: ".*login_user"
+- inputText: "${LOGIN_USER}"
+- tapOn:
+    id: ".*login_code"
+- inputText: "${LOGIN_CODE}"
+- tapOn:
+    id: ".*login_submit"
+- runFlow:
+    when:
+      true: ${CASE == "code"}
+    commands:
+      - assertVisible:
+          id: ".*home_title"
+          text: "Home"
+- runFlow:
+    when:
+      true: ${CASE == "invalidCode"}
+    commands:
+      - assertVisible:
+          id: ".*login_error"
+          text: "Invalid code"
+      - assertNotVisible:
+          id: ".*home_title"
