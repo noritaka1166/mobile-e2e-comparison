@@ -1,6 +1,6 @@
 # Native smoke tests
 
-Run from the repository root against a dedicated, booted emulator or Simulator with the [benchmark app installed](../apps/README.md). Use a fresh boot for each framework without unrelated apps or personal data. See the [observed setup issues](../docs/s01-smoke.md). These are functional checks. For timed trials use the separate [S04 pilot protocol](../docs/s04-pilot.md).
+Run from the repository root against a dedicated, booted emulator or Simulator with the [benchmark app installed](../apps/README.md). Use a fresh boot for each framework without unrelated apps or personal data. See the [observed setup issues](../docs/s01-smoke.md). These are functional checks. For timed trials use the [S04 pilot protocol](../docs/s04-pilot.md) or the [isolated benchmark](../docs/s04-benchmark.md).
 
 ## Setup
 
