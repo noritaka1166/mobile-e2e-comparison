@@ -2,7 +2,7 @@
 
 [Scenario inventory](benchmark-app.md) · [Shared fixture](../apps/fixtures/baseline-v1.json) · [Measurement protocol](methodology.md)
 
-Design for the ten P0 scenarios. All checks are **not evaluated** on both platforms. No external accounts, network services, AI models or test framework SDKs are required by the app.
+[Native implementations](../apps/README.md) for the ten P0 scenarios. Framework checks are **not evaluated** on both platforms. No external accounts, network services, AI models or test framework SDKs are required by the app.
 
 ## Build and reset
 

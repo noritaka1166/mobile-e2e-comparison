@@ -4,7 +4,7 @@
 
 Use Kotlin with Android Views and Swift with UIKit for the first pair of apps. Standard controls let us inspect each platform's accessibility tree directly. Two implementations can drift, so both must pass the same [screen contract](baseline-v1.md) with the same [fixture](../apps/fixtures/baseline-v1.json) before framework measurements begin.
 
-A shared Flutter or React Native implementation would reduce duplicated UI code but introduce another layer between controls and platform selectors. Evaluate those variants as separate cohorts. The baseline is designed but has not been built or measured.
+A shared Flutter or React Native implementation would reduce duplicated UI code but introduce another layer between controls and platform selectors. Evaluate those variants as separate cohorts. See [build and launch instructions](../apps/README.md) for the Android APK and iOS Simulator app. Framework measurements are pending.
 
 ## Scenario inventory
 

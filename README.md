@@ -26,13 +26,14 @@ Inclusion does not imply that a framework supports every platform or feature. Th
 - [Evaluation methodology](docs/methodology.md)
 - [Benchmark app and scenarios](docs/benchmark-app.md)
 - [Native app design and P0 acceptance checks](docs/baseline-v1.md)
+- [Build and run the native apps](apps/README.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Roadmap
 
 - [x] Define the initial scope and evaluation methodology.
 - [ ] Verify framework specifications using versioned primary sources.
-- [ ] Build a deterministic benchmark app for Android and iOS.
+- [x] Build a deterministic benchmark app for Android and iOS.
 - [ ] Implement equivalent scenarios using the initial frameworks.
 - [ ] Run functional and performance evaluations.
 - [ ] Publish reproducible results, including limitations and failures.
