@@ -17,7 +17,7 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 | [Airtest](https://airtest.netease.com/) | [ガイド](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | 後続 | 未着手 |
 | [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | 後続 | 未着手 |
 
-初期4ツールは公式資料をもとに比較しました。仮想端末での動作確認は[S01の実行記録](docs/s01-smoke.md)にまとめています。性能測定は未実施です。
+初期4ツールは公式資料をもとに比較しました。仮想端末での動作確認は[S01](docs/s01-smoke.md)と[S02〜S05](docs/scenario-smoke.md)にまとめています。性能測定は未実施です。
 
 ## ドキュメント
 
@@ -27,7 +27,7 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 - [検証用アプリ・テストシナリオ](docs/benchmark-app.md)
 - [ネイティブ検証アプリの設計とP0の合格条件（英語）](docs/baseline-v1.md)
 - [検証用アプリのビルドと起動](apps/README.md)
-- [S01 ログインテストの実行手順](tests/README.md)
+- [S01〜S05の実行手順](tests/README.md)
 - [コントリビューションガイド](CONTRIBUTING.md)
 
 ## ロードマップ

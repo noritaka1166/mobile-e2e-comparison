@@ -1,0 +1,16 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp:
+    arguments:
+      scenario: S04
+      seed: "${SEED}"
+- tapOn:
+    id: ".*fetch_button"
+- assertVisible:
+    id: ".*fetch_result"
+    text: "Loaded"
+- assertNotVisible:
+    id: ".*loading"
+- assertVisible:
+    id: ".*fetch_count"
+    text: "1"

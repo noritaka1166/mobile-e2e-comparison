@@ -1,0 +1,26 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp:
+    arguments:
+      scenario: S02
+- assertVisible:
+    text: "^Open$"
+    index: 1
+- assertNotVisible:
+    text: "^Open$"
+    index: 2
+- assertVisible:
+    text: "^Open.*"
+    index: 2
+- assertNotVisible:
+    text: "^Open.*"
+    index: 3
+- assertVisible:
+    id: ".*choice_b"
+    enabled: true
+- tapOn:
+    text: "^Open$"
+    index: 1
+- assertVisible:
+    id: ".*choice_result"
+    text: "B"

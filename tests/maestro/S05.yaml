@@ -1,0 +1,18 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp:
+    arguments:
+      scenario: S05
+- scrollUntilVisible:
+    element:
+      id: ".*row_${TARGET}"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: ".*row_${TARGET}"
+- assertVisible:
+    id: ".*detail_id"
+    text: "${TARGET}"
+- assertVisible:
+    id: ".*detail_title"
+    text: "Item ${TARGET}"

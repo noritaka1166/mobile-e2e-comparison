@@ -1,0 +1,81 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk}
+export PATH="$PWD/node_modules/.bin:$ANDROID_HOME/platform-tools:$PATH"
+export DEVICE_ID=${DEVICE_ID:?Set a dedicated device serial or UDID}
+export APP_ID=org.mobilee2e.benchmark PLATFORM=${PLATFORM:-android}
+export MAESTRO_CLI_NO_ANALYTICS=1 E2E_TELEMETRY_DISABLED=1
+tool=${1:?Specify appium, maestro, mobilewright or e2e}
+shift
+case "$tool" in appium|maestro|mobilewright|e2e) ;; *) exit 2;; esac
+case "$PLATFORM" in android|ios) ;; *) exit 2;; esac
+if (( !$# )); then set -- S02 S03 S04 S05; fi
+fixture=../apps/fixtures/baseline-v1.json
+export DEADLINE TARGET CASE SEED SCENARIO RUN_OUT
+DEADLINE=$(node -p "require('$fixture').deadlineMs")
+TARGET=$(node -p "String(require('$fixture').list.target).padStart(3,'0')")
+SEED=${SEED:-3}
+[[ "$SEED" =~ ^[0-4]$ ]] || exit 2
+directory=scenarios
+if [[ "$*" == S01 ]]; then
+  directory=s01
+  set -- code invalidCode
+fi
+mkdir -p "../artifacts/$directory"
+out=$(mktemp -d "$PWD/../artifacts/$directory/$PLATFORM-$tool.XXXXXX")
+out=$(cd "$out" && pwd)
+RUN_OUT="$out"
+echo "$out"
+{
+  git rev-parse HEAD
+  node --version
+  shasum -a 256 "$fixture"
+  echo "platform=$PLATFORM tool=$tool seed=$SEED"
+} > "$out/run.txt"
+failed=0
+for CASE in "$@"; do
+  case "$CASE" in
+    code|invalidCode)
+      [[ "$directory" == s01 ]] || exit 2
+      unset SCENARIO
+      export LOGIN_USER LOGIN_CODE
+      LOGIN_USER=$(node -p "require('$fixture').login.user")
+      LOGIN_CODE=$(node -p "require('$fixture').login.$CASE")
+      file=s01
+      flow=s01
+      ;;
+    S02|S03|S04|S05)
+      SCENARIO=$CASE
+      file=scenarios
+      flow=$CASE
+      ;;
+    *) echo "Unknown scenario $CASE" >&2; exit 2 ;;
+  esac
+  if [[ "$PLATFORM" == android ]]; then
+    adb -s "$DEVICE_ID" shell am force-stop "$APP_ID"
+  else
+    if xcrun simctl spawn "$DEVICE_ID" launchctl list | grep -F "UIKitApplication:$APP_ID" >/dev/null; then
+      xcrun simctl terminate "$DEVICE_ID" "$APP_ID"
+    fi
+  fi
+  status=0
+  (
+    cd "$tool" || exit 2
+    case "$tool" in
+      appium) node "$file.mjs" ;;
+      maestro)
+        env_args=(-e "SEED=$SEED" -e "TARGET=$TARGET")
+        if [[ "$file" == s01 ]]; then
+          env_args=(-e "LOGIN_USER=$LOGIN_USER" -e "LOGIN_CODE=$LOGIN_CODE" -e "CASE=$CASE")
+        fi
+        "${MAESTRO_BIN:-maestro}" --device "$DEVICE_ID" test --debug-output "$out/$CASE" "${env_args[@]}" "$flow.yaml"
+        ;;
+      mobilewright) mobilewright test "$file.test.ts" --workers 1 --retries 0 ;;
+      e2e) e2e run "$file.e2e.ts" --device "$DEVICE_ID" --workers 1 --retries 0 --output "artifacts/${out##*/}/$CASE" ;;
+    esac
+  ) >"$out/$CASE.log" 2>&1 || status=$?
+  echo "$CASE $status" | tee -a "$out/status.txt"
+  if (( status )); then failed=1; fi
+done
+exit "$failed"

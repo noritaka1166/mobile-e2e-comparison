@@ -1,0 +1,13 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp:
+    arguments:
+      scenario: S03
+- assertVisible:
+    id: ".*delay_ready"
+    text: "Ready"
+- tapOn:
+    id: ".*delayed_button"
+- assertVisible:
+    id: ".*delay_result"
+    text: "Done"
