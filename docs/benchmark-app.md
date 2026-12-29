@@ -1,10 +1,12 @@
 # Benchmark app and scenarios
 
-## App design (proposal)
+## Native baseline
 
-A minimal, deterministic app with equivalent Android and iOS screens, stable accessibility identifiers and controllable fixture data. The initial implementation technology is undecided. A native baseline and separate Flutter/React Native variants may be useful to avoid conflating framework-specific accessibility differences with testing tool behavior.
+Use Kotlin with Android Views and Swift with UIKit for the first pair of apps. Standard controls let us inspect each platform's accessibility tree directly. Two implementations can drift, so both must pass the same [screen contract](baseline-v1.md) with the same [fixture](../apps/fixtures/baseline-v1.json) before framework measurements begin.
 
-Use local fixtures or a controlled mock HTTP service, not public production endpoints. Include a launch/reset mechanism, deterministic IDs, bounded configurable delays, seeded random delays, and intentional visual variants. Keep the app build and expected assertions versioned.
+A shared Flutter or React Native implementation would reduce duplicated UI code but introduce another layer between controls and platform selectors. Evaluate those variants as separate cohorts. The baseline is designed but has not been built or measured.
+
+## Scenario inventory
 
 | Scenario | Priority | Workload and expected outcome | Criteria |
 | --- | --- | --- | --- |

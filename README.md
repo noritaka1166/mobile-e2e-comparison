@@ -25,6 +25,7 @@ Inclusion does not imply that a framework supports every platform or feature. Th
 - [Feature comparison (P0, documentation review)](docs/feature-comparison.md)
 - [Evaluation methodology](docs/methodology.md)
 - [Benchmark app and scenarios](docs/benchmark-app.md)
+- [Native app design and P0 acceptance checks](docs/baseline-v1.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Roadmap

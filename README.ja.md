@@ -25,6 +25,7 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 - [機能比較表（P0・公式資料に基づく比較、英語）](docs/feature-comparison.md)
 - [検証方法・評価基準](docs/methodology.md)
 - [検証用アプリ・テストシナリオ](docs/benchmark-app.md)
+- [ネイティブ検証アプリの設計とP0の合格条件（英語）](docs/baseline-v1.md)
 - [コントリビューションガイド](CONTRIBUTING.md)
 
 ## ロードマップ

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "login": { "user": "demo", "code": "2468", "invalidCode": "2469" },
+  "duplicateLabels": ["Open", "Open", "Open later"],
+  "buttonDelayMs": 3000,
+  "responseDelaysMs": [250, 1750, 500, 3250, 1000],
+  "list": { "first": 1, "count": 100, "target": 87 },
+  "visual": { "baseColor": "#2468CC", "changedColor": "#2868CC", "shiftX": 2 },
+  "input": "東京 Café 👩‍💻",
+  "deadlineMs": 7000
+}
