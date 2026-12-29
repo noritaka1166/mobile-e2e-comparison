@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { android, request, visible, find } from './session.mjs'
 
@@ -53,6 +54,46 @@ try {
       await visible('fetch_count', '1')
       break
     case 'S05': await list(); break
+    case 'S06': {
+      await visible('blocked_count', '0')
+      if (process.env.VARIANT === 'missing') assert.equal((await find('blocked_button')).length, 0)
+      else assert.equal(await request(await visible('blocked_button') + '/enabled'), false)
+      const start = performance.now()
+      let returned = false
+      try {
+        await tap('blocked_button')
+        returned = true
+      } finally {
+        console.log('S06 tap', returned ? 'returned' : 'threw', Math.round(performance.now() - start), 'ms')
+        await visible('blocked_count', '0')
+        console.log('S06 count verified')
+      }
+      throw new Error('S06 tap returned without an error')
+    }
+    case 'S07': {
+      await visible('visual_panel')
+      const path = process.env.RUN_OUT + '/' + process.env.CASE
+      await writeFile(path + '.png', Buffer.from(await request('/screenshot'), 'base64'))
+      if (process.env.VARIANT === 'base') {
+        await writeFile(path + '-repeat.png', Buffer.from(await request('/screenshot'), 'base64'))
+      }
+      break
+    }
+    case 'S08':
+      await request(await visible('unicode_input') + '/value', { text: process.env.SAMPLE })
+      await tap('unicode_save')
+      for (const [id, expected] of [['unicode_bytes', process.env.HEX], ['unicode_value', process.env.SAMPLE]]) {
+        assert.equal(await request(await visible(id) + '/text'), expected)
+      }
+      break
+    case 'S16':
+      await request(await visible('login_user') + '/value', { text: process.env.LOGIN_USER })
+      await request(await visible('login_code') + '/value', { text: process.env.LOGIN_CODE })
+      await tap('login_submit')
+      await visible('home_title', 'Home')
+      console.log('S16 Home verified')
+      assert.equal(await request(await visible('home_title') + '/text'), 'Wrong home')
+      break
     default: throw new Error('Unknown scenario')
   }
   console.log(SCENARIO, 'passed')

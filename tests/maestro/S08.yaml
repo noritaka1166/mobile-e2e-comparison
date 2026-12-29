@@ -1,0 +1,16 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp:
+    arguments:
+      scenario: S08
+- tapOn:
+    id: ".*unicode_input"
+- inputText: "${SAMPLE}"
+- tapOn:
+    id: ".*unicode_save"
+- assertVisible:
+    id: ".*unicode_bytes"
+    text: "${HEX}"
+- assertVisible:
+    id: ".*unicode_value"
+    text: "${SAMPLE}"

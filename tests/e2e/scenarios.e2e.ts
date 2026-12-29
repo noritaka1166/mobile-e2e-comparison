@@ -1,7 +1,7 @@
 import { test } from '@e2e-dev/mobile'
 import { expect } from 'e2e'
 
-const scenario = process.env.SCENARIO!
+const scenario = process.env.SCENARIO ?? 'unselected scenario'
 test(scenario, async ({ screen, app }) => {
   await app.open()
   const byId = (id: string) => screen.getByTestId(id)
@@ -37,6 +37,46 @@ test(scenario, async ({ screen, app }) => {
       await check('detail_title', 'Item ' + number)
       break
     }
+    case 'S06': {
+      const button = byId('blocked_button')
+      await check('blocked_count', '0')
+      if (process.env.VARIANT === 'missing') await expect(button).toHaveCount(0)
+      else {
+        await expect(button).toBeVisible()
+        await expect(button).toBeDisabled()
+      }
+      const start = performance.now()
+      let returned = false
+      try {
+        await button.tap()
+        returned = true
+      } finally {
+        console.log('S06 tap', returned ? 'returned' : 'threw', Math.round(performance.now() - start), 'ms')
+        await check('blocked_count', '0')
+        console.log('S06 count verified')
+      }
+      throw new Error('S06 tap returned without an error')
+    }
+    case 'S07': {
+      await expect(byId('visual_panel')).toBeVisible()
+      await app.screenshot('panel')
+      if (process.env.VARIANT === 'base') await app.screenshot('repeat')
+      break
+    }
+    case 'S08':
+      await byId('unicode_input').fill(process.env.SAMPLE!)
+      await byId('unicode_save').tap()
+      await check('unicode_bytes', process.env.HEX!)
+      await check('unicode_value', process.env.SAMPLE!)
+      break
+    case 'S16':
+      await byId('login_user').fill(process.env.LOGIN_USER!)
+      await byId('login_code').fill(process.env.LOGIN_CODE!)
+      await byId('login_submit').tap()
+      await check('home_title', 'Home')
+      console.log('S16 Home verified')
+      await expect(byId('home_title')).toHaveText('Wrong home')
+      break
     default: throw new Error('Unknown scenario')
   }
 })

@@ -2,7 +2,7 @@
 
 [Scenario inventory](benchmark-app.md) · [Shared fixture](../apps/fixtures/baseline-v1.json) · [Measurement protocol](methodology.md)
 
-[Native implementations](../apps/README.md) for the ten P0 scenarios. See the [S01 report](s01-smoke.md) for login and [S02–S05](scenario-smoke.md) for matching, waits and scrolling. Other framework scenarios are **not evaluated**. No external accounts, network services, AI models or test framework SDKs are required by the app.
+[Native implementations](../apps/README.md) for the ten P0 scenarios. See the [S01 report](s01-smoke.md) for login and [S02–S05](scenario-smoke.md) for matching, waits and scrolling. See [S06–S08 and S16](controls-smoke.md) for timeout behavior, visual comparisons, input and failure diagnostics. [S10](display-smoke.md) repeats login and scrolling across display profiles. No external accounts, network services, AI models or test framework SDKs are required by the app.
 
 ## Build and reset
 

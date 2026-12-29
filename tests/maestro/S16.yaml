@@ -1,0 +1,19 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp:
+    arguments:
+      scenario: S16
+- tapOn:
+    id: ".*login_user"
+- inputText: "${LOGIN_USER}"
+- tapOn:
+    id: ".*login_code"
+- inputText: "${LOGIN_CODE}"
+- tapOn:
+    id: ".*login_submit"
+- assertVisible:
+    id: ".*home_title"
+    text: "Home"
+- assertVisible:
+    id: ".*home_title"
+    text: "Wrong home"

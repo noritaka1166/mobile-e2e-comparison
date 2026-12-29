@@ -33,8 +33,20 @@ echo "$out"
   shasum -a 256 "$fixture"
   echo "platform=$PLATFORM tool=$tool seed=$SEED"
 } > "$out/run.txt"
+cases=()
+for id in "$@"; do
+  case "$id" in
+    S06) cases+=(S06-missing S06-disabled) ;;
+    S07) cases+=(S07-base S07-color S07-shift) ;;
+    *) cases+=("$id") ;;
+  esac
+done
+export VARIANT SAMPLE HEX LOGIN_USER LOGIN_CODE
+SAMPLE=$(node -p "require('$fixture').input")
+HEX=$(node -p "Buffer.from(require('$fixture').input).toString('hex')")
 failed=0
-for CASE in "$@"; do
+for CASE in "${cases[@]}"; do
+  VARIANT=base
   case "$CASE" in
     code|invalidCode)
       [[ "$directory" == s01 ]] || exit 2
@@ -45,10 +57,15 @@ for CASE in "$@"; do
       file=s01
       flow=s01
       ;;
-    S02|S03|S04|S05)
-      SCENARIO=$CASE
+    S02|S03|S04|S05|S06-missing|S06-disabled|S07-base|S07-color|S07-shift|S08|S16)
+      SCENARIO=${CASE%%-*}
+      if [[ "$CASE" == *-* ]]; then VARIANT=${CASE#*-}; fi
+      if [[ "$CASE" == S16 ]]; then
+        LOGIN_USER=$(node -p "require('$fixture').login.user")
+        LOGIN_CODE=$(node -p "require('$fixture').login.code")
+      fi
       file=scenarios
-      flow=$CASE
+      flow=$SCENARIO
       ;;
     *) echo "Unknown scenario $CASE" >&2; exit 2 ;;
   esac
@@ -66,10 +83,14 @@ for CASE in "$@"; do
       appium) node "$file.mjs" ;;
       maestro)
         env_args=(-e "SEED=$SEED" -e "TARGET=$TARGET")
-        if [[ "$file" == s01 ]]; then
+        case "${SCENARIO:-}" in
+          S06|S07) env_args=(-e "VARIANT=$VARIANT") ;;
+          S08) env_args=(-e "SAMPLE=$SAMPLE" -e "HEX=$HEX") ;;
+        esac
+        if [[ "$file" == s01 || "$CASE" == S16 ]]; then
           env_args=(-e "LOGIN_USER=$LOGIN_USER" -e "LOGIN_CODE=$LOGIN_CODE" -e "CASE=$CASE")
         fi
-        "${MAESTRO_BIN:-maestro}" --device "$DEVICE_ID" test --debug-output "$out/$CASE" "${env_args[@]}" "$flow.yaml"
+        "${MAESTRO_BIN:-maestro}" --device "$DEVICE_ID" test --test-output-dir "$out/$CASE" --debug-output "$out/$CASE-debug" "${env_args[@]}" "$flow.yaml"
         ;;
       mobilewright) mobilewright test "$file.test.ts" --workers 1 --retries 0 ;;
       e2e) e2e run "$file.e2e.ts" --device "$DEVICE_ID" --workers 1 --retries 0 --output "artifacts/${out##*/}/$CASE" ;;

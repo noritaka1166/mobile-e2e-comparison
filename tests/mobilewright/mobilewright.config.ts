@@ -1,7 +1,11 @@
 import { defineConfig } from 'mobilewright'
 
 const scenario = process.env.SCENARIO
-const args = scenario ? { scenario, ...(scenario === 'S04' ? { seed: process.env.SEED! } : {}) } : undefined
+const args = scenario ? {
+  scenario,
+  ...(scenario === 'S04' ? { seed: process.env.SEED! } : {}),
+  ...(scenario === 'S06' || scenario === 'S07' ? { variant: process.env.VARIANT! } : {}),
+} : undefined
 
 export default defineConfig({
   platform: process.env.PLATFORM as 'android' | 'ios',

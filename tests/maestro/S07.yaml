@@ -1,0 +1,14 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp:
+    arguments:
+      scenario: S07
+      variant: "${VARIANT}"
+- assertVisible:
+    id: ".*visual_panel"
+- takeScreenshot: panel
+- runFlow:
+    when:
+      true: ${VARIANT == "base"}
+    commands:
+      - takeScreenshot: repeat

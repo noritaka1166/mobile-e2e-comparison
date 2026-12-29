@@ -50,3 +50,45 @@ Append scenario IDs to run a subset, for example `bash tests/run-scenarios.sh ma
 | S05 | Scroll to the fixture target, open it, check both detail fields | Appium uses platform gestures and Mobilewright uses scrollIntoViewIfNeeded, each bounded by 20 gestures. Maestro uses scrollUntilVisible with a 30 s search budget. e2e uses screen.scrollUntilVisible. These are functional search strategies with different limits. |
 
 Implementations are in [Appium](appium/scenarios.mjs), [Maestro](maestro/), [Mobilewright](mobilewright/scenarios.test.ts) and [e2e](e2e/scenarios.e2e.ts). Review the printed artifacts/scenarios directory for run metadata, per-case logs and status.txt. The e2e engine writes traces to tests/e2e/artifacts. Preserve both directories locally.
+
+## S06, S07, S08 and S16 · Controls, images and input
+
+Use the same environment as S01. Run only on a dedicated test device. All captures, traces and debug files must stay local. Install the locked Node dependencies for the external image comparison even when using Appium or Maestro.
+
+```bash
+bash tests/run-scenarios.sh appium S06 S07 S08 S16
+```
+
+Substitute maestro, mobilewright or e2e for appium. Explicit IDs are required for these scenarios. Omitting the list still selects S02–S05. Each S06 expands to missing and disabled. S07 expands to base, color and shift. Run each ID at most once in an invocation. Keep the printed directory and its status.txt. The script continues after a failed test and preserves nonzero status. **A run containing S16 should exit nonzero.** A nonzero exit alone is never proof of a successful negative control.
+
+| ID | How to read the result |
+| --- | --- |
+| S06 | Verify the initial state and blocked_count=0. Inspect the tap outcome, operation duration and post-action counter independently. A timeout on blocked_button with count still zero is the intended outcome. A tap that returns without changing the count is recorded separately. |
+| S07 | Run the external comparison below after all three capture cases finish. Capture success alone does not verify differences. |
+| S08 | Input the UTF-8 fixture as one string and verify the stored hex bytes and visible value. The fixture contains Japanese, a decomposed accent and a joined emoji. A byte mismatch fails even if the strings look identical. |
+| S16 | Check that Home was verified before the deliberate Wrong home assertion failed. Keep the original failure output and check the reporter's diagnostic artifacts. |
+
+Appium times its explicit lookup and click together. Mobilewright and e2e time the locator tap. Their S06 probes rethrow errors after the post-check and explicitly fail a returned tap. Maestro uses its own tapOn lookup and an onFlowComplete post-check. Its CLI status reflects the flow itself, so inspect commands rather than treating a successful tap as the expected timeout. The 7000 ms fixture budget applies to the code-driven tests. Maestro uses CLI defaults. Do not compare process wall times to action deadlines.
+
+### S07 comparison
+
+Provide the directory printed by the runner, not its per-case subdirectory. For example, with the directory stored in RUN_DIR:
+
+```bash
+node tests/compare-s07.mjs "$RUN_DIR"
+node --test tests/compare-s07.test.mjs
+```
+
+The [external checker](compare-s07.mjs) reads the native PNG captures with pngjs 7.0.0. Maestro stores named captures under its test output. e2e saves them under tests/e2e/artifacts using the run directory name. Keep both trees in place.
+
+The baseline must contain a single solid 64 dp/pt fixture square in its specified RGB color. The checker derives scale and panel origin from that square, then freezes the 200 dp/pt crop for every image of the same size. It compares RGB exactly, ignoring alpha and everything outside the panel. The repeat must be identical. For color and shift it checks every expected pixel against the fixture, so an unrelated difference cannot pass. The shift uses the nearest whole pixel. This calculation assumes the v1 geometry and was designed for the tested profiles. A missing baseline, ambiguous square, unexpected rendering or changed screenshot dimensions is an error. Outputs are diff.json and three diff PNGs with changed pixels in red.
+
+## S10 · Reuse across display profiles
+
+Provision a dedicated device, install the same build, and set the environment as for S01. Supply the actual profile label as the second argument. The wrapper records the connected display configuration on Android or the model identifier and runtime on iOS. It does not provision devices, select a profile based on its label, or change display settings.
+
+```bash
+bash tests/run-s10.sh appium small
+```
+
+Substitute each tool and each profile label (small, large or tablet). The wrapper creates a unique output directory per invocation. To reproduce the [reported S10 run](../docs/display-smoke.md), share one iOS Simulator per profile across tools in the recorded order and use one Android emulator per tool across profiles. The [S10 wrapper](run-s10.sh) runs the existing S01 valid and invalid cases and S05 without changing selectors or gestures. Inspect all three case statuses. A profile passes only when all three pass. Check display.txt against the intended profile and report device overrides separately from hardware or model-level tablet support.

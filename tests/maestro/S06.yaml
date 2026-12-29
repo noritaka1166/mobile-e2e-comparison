@@ -1,0 +1,28 @@
+appId: org.mobilee2e.benchmark
+onFlowComplete:
+  - assertVisible:
+      id: ".*blocked_count"
+      text: "0"
+---
+- launchApp:
+    arguments:
+      scenario: S06
+      variant: "${VARIANT}"
+- assertVisible:
+    id: ".*blocked_count"
+    text: "0"
+- runFlow:
+    when:
+      true: ${VARIANT == "missing"}
+    commands:
+      - assertNotVisible:
+          id: ".*blocked_button"
+- runFlow:
+    when:
+      true: ${VARIANT == "disabled"}
+    commands:
+      - assertVisible:
+          id: ".*blocked_button"
+          enabled: false
+- tapOn:
+    id: ".*blocked_button"

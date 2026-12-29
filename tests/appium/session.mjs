@@ -15,6 +15,7 @@ async function request(path, body, method = body ? 'POST' : 'GET') {
 const { SCENARIO, SEED } = process.env
 const args = SCENARIO ? ['-scenario', SCENARIO] : []
 if (SCENARIO === 'S04') args.push('-seed', SEED)
+if (SCENARIO === 'S06' || SCENARIO === 'S07') args.push('-variant', process.env.VARIANT)
 const extras = args.map((arg, i) => i % 2 ? arg : '--es ' + arg.slice(1)).join(' ')
 const session = await request('/session', { capabilities: { alwaysMatch: {
   platformName: android ? 'Android' : 'iOS',

@@ -1,0 +1,73 @@
+platform,profile,framework,scenario_id,case,exit_code,outcome,device_configuration
+android,small,e2e,S01,code,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,e2e,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,e2e,S05,S05,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,large,e2e,S01,code,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,e2e,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,e2e,S05,S05,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,tablet,e2e,S01,code,3,failed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,e2e,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,e2e,S05,S05,1,failed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,small,mobilewright,S01,code,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,mobilewright,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,mobilewright,S05,S05,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,large,mobilewright,S01,code,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,mobilewright,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,mobilewright,S05,S05,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,tablet,mobilewright,S01,code,1,failed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,mobilewright,S01,invalidCode,1,failed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,mobilewright,S05,S05,0,passed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,small,appium,S01,code,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,appium,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,appium,S05,S05,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,large,appium,S01,code,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,appium,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,appium,S05,S05,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,tablet,appium,S01,code,1,failed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,appium,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,appium,S05,S05,1,failed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,small,maestro,S01,code,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,maestro,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,maestro,S05,S05,0,passed,36 Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,large,maestro,S01,code,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,maestro,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,maestro,S05,S05,1,failed,36 Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,tablet,maestro,S01,code,1,failed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,maestro,S01,invalidCode,0,passed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,maestro,S05,S05,1,failed,36 Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+ios,small,e2e,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,e2e,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,e2e,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,mobilewright,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,mobilewright,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,mobilewright,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,appium,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,appium,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,appium,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,maestro,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,maestro,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,small,maestro,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+ios,large,e2e,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,e2e,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,e2e,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,mobilewright,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,mobilewright,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,mobilewright,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,appium,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,appium,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,appium,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,maestro,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,maestro,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,large,maestro,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max
+ios,tablet,e2e,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,e2e,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,e2e,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,mobilewright,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,mobilewright,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,mobilewright,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,appium,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,appium,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,appium,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,maestro,S01,code,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,maestro,S01,invalidCode,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
+ios,tablet,maestro,S05,S05,0,passed,com.apple.CoreSimulator.SimRuntime.iOS-18-4 com.apple.CoreSimulator.SimDeviceType.iPad-A16
