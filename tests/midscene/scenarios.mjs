@@ -34,6 +34,9 @@ async function waitFor(key, text) {
   while (performance.now() - start < fixture.deadlineMs) {
     const nodes = tree();
     const elapsed = performance.now() - start;
+    if (key === 'row_001') {
+      console.log('initial list read', Math.round(elapsed), 'ms', 'row_001 present', Boolean(nodes[key]));
+    }
     if (elapsed > fixture.deadlineMs) break;
     if (nodes[key] && (text === undefined || nodes[key].text === text)) {
       console.log('found', key, Math.round(elapsed));
@@ -115,7 +118,11 @@ try {
     scaleY = size.height / h;
   }
   const target = fixture.list.target;
-  for (const [id, n] of [['S02'], ['S03'], ['S04'], ['S05', target], ['S05', target + 1]]) {
+  assert(!process.argv[2] || process.argv[2] === 'S05');
+  const cases = process.argv[2] === 'S05' ? [['S05', target]]
+    : [['S02'], ['S03'], ['S04'], ['S05', target], ['S05', target + 1]];
+  console.log(size);
+  for (const [id, n] of cases) {
     console.log('START', id, n ?? '');
     try {
       await run(id, n);

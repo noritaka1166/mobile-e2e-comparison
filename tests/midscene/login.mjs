@@ -56,8 +56,9 @@ try {
   await device.connect();
   console.log(await device.size());
   const mode = process.argv[2] ?? 'S01';
-  assert(['S01', 'S16'].includes(mode));
-  for (const valid of mode === 'S01' ? [true, false] : [true]) {
+  assert(['S01', 'S16', 'S01-valid', 'S01-invalid'].includes(mode));
+  const cases = mode === 'S01' ? [true, false] : [mode !== 'S01-invalid'];
+  for (const valid of cases) {
     await check(valid, mode === 'S16');
     console.log(mode, valid ? 'valid' : 'invalid', 'PASS');
   }

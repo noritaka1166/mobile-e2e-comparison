@@ -39,3 +39,21 @@ test('CI status and per-case logs survive a failing first case', async t => {
     })
   }
 })
+
+test('Midscene S10 retains all three results after a login failure', t => {
+  mkdirSync(root + 'artifacts', { recursive: true })
+  const dir = mkdtempSync(root + 'artifacts/mock-s10-')
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  writeFileSync(dir + '/node', '#!/bin/bash\necho "${1##*/} $2"\nif [[ $2 == "$FAIL" ]]; then exit 5; fi\n', { mode: 0o700 })
+  for (const fail of ['', 'S01-valid']) {
+    const cwd = mkdtempSync(dir + '/profile-')
+    const env = { ...process.env, PATH: dir + ':' + process.env.PATH, FAIL: fail }
+    const run = spawnSync('bash', [root + 'tests/midscene/display.sh'], { cwd, env, encoding: 'utf8' })
+    assert.equal(run.status, fail ? 1 : 0, run.stderr)
+    const read = name => readFileSync(cwd + '/S10/' + name, 'utf8')
+    assert.equal(read('status.txt'), 'S01-valid ' + (fail ? 5 : 0) + '\nS01-invalid 0\nS05 0\n')
+    assert.equal(read('S01-valid.log'), 'login.mjs S01-valid\n')
+    assert.equal(read('S01-invalid.log'), 'login.mjs S01-invalid\n')
+    assert.equal(read('S05.log'), 'scenarios.mjs S05\n')
+  }
+})

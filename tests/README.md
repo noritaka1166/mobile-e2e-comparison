@@ -101,4 +101,4 @@ Use the [paired benchmark procedure](../docs/paired-benchmark.md). The paired ru
 
 Follow the [separate Python setup and control procedure](../docs/airtest-smoke.md). See [S02–S05 and threshold checks](../docs/airtest-scenarios.md) and [S06–S08 and S10](../docs/airtest-controls.md) for the other commands. The four-tool shell runner does not dispatch Airtest.
 
-See Midscene.js [S01 and harness control](../docs/midscene-smoke.md), [S02–S05](../docs/midscene-scenarios.md) and [S06–S08](../docs/midscene-controls.md) for the isolated SDK setup.
+See Midscene.js [S01 and harness control](../docs/midscene-smoke.md), [S02–S05](../docs/midscene-scenarios.md), [S06–S08](../docs/midscene-controls.md) and [S10](../docs/midscene-display.md) for the isolated SDK setup.

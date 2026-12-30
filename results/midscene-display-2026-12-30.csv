@@ -1,0 +1,25 @@
+platform,version,profile,configuration,sdk_viewport,scenario,case,attempt,exit_code,outcome,swipes,detail
+android,1.21.3,small,720x1280 320 dpi,274x488,S10,S01-valid,1,0,passed,,
+android,1.21.3,small,720x1280 320 dpi,274x488,S10,S01-invalid,1,0,passed,,
+android,1.21.3,small,720x1280 320 dpi,274x488,S10,S05,1,0,passed,10,
+android,1.21.3,large,1080x2280 400 dpi,411x869,S10,S01-valid,1,0,passed,,
+android,1.21.3,large,1080x2280 400 dpi,411x869,S10,S01-invalid,1,0,passed,,
+android,1.21.3,large,1080x2280 400 dpi,411x869,S10,S05,1,0,passed,7,
+android,1.21.3,tablet,1600x2560 320 dpi,610x975,S10,S01-valid,1,0,passed,,
+android,1.21.3,tablet,1600x2560 320 dpi,610x975,S10,S01-invalid,1,0,passed,,
+android,1.21.3,tablet,1600x2560 320 dpi,610x975,S10,S05,1,0,passed,4,
+ios,1.21.3,small,iPhone-SE-3rd-generation,375x667,S10,S01-valid,1,0,passed,,
+ios,1.21.3,small,iPhone-SE-3rd-generation,375x667,S10,S01-invalid,1,0,passed,,
+ios,1.21.3,small,iPhone-SE-3rd-generation,375x667,S10,S05,1,0,passed,7,
+ios,1.21.3,large,iPhone-16-Pro-Max,440x956,S10,S01-valid,1,0,passed,,
+ios,1.21.3,large,iPhone-16-Pro-Max,440x956,S10,S01-invalid,1,0,passed,,
+ios,1.21.3,large,iPhone-16-Pro-Max,440x956,S10,S05,1,1,failed,0,initial row_001 lookup timeout
+ios,1.21.3,tablet,iPad-A16,820x1180,S10,S01-valid,1,0,passed,,
+ios,1.21.3,tablet,iPad-A16,820x1180,S10,S01-invalid,1,0,passed,,
+ios,1.21.3,tablet,iPad-A16,820x1180,S10,S05,1,1,failed,0,initial row_001 lookup timeout
+ios,1.21.3,large,iPhone-16-Pro-Max,440x956,S10,S01-valid,2,0,passed,,
+ios,1.21.3,large,iPhone-16-Pro-Max,440x956,S10,S01-invalid,2,0,passed,,
+ios,1.21.3,large,iPhone-16-Pro-Max,440x956,S10,S05,2,1,failed,0,initial row_001 lookup timeout after 12068 ms with row present
+ios,1.21.3,tablet,iPad-A16,820x1180,S10,S01-valid,2,0,passed,,
+ios,1.21.3,tablet,iPad-A16,820x1180,S10,S01-invalid,2,0,passed,,
+ios,1.21.3,tablet,iPad-A16,820x1180,S10,S05,2,1,failed,0,initial row_001 lookup timeout after 9698 ms with row present
