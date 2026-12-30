@@ -10,14 +10,10 @@ The goal is to help developers choose a framework based on its capabilities, rel
 
 | Framework | Official docs | GitHub | Priority | Evaluation |
 | --- | --- | --- | --- | --- |
-| [Appium](https://appium.io/) | [Guide](https://appium.io/docs/en/latest/) | [appium/appium](https://github.com/appium/appium) | Initial | [P0 documentation review](docs/feature-comparison.md)
-- [Test size, readability and maintenance (DX-01 and DX-02)](docs/authoring.md) |
-| [Maestro](https://maestro.dev/) | [Guide](https://docs.maestro.dev/) | [mobile-dev-inc/maestro](https://github.com/mobile-dev-inc/maestro) | Initial | [P0 documentation review](docs/feature-comparison.md)
-- [Test size, readability and maintenance (DX-01 and DX-02)](docs/authoring.md) |
-| [Mobilewright](https://mobilewright.dev/) | [Guide](https://mobilewright.dev/docs/) | [mobile-next/mobilewright](https://github.com/mobile-next/mobilewright) | Initial | [P0 documentation review](docs/feature-comparison.md)
-- [Test size, readability and maintenance (DX-01 and DX-02)](docs/authoring.md) |
-| [e2e](https://e2e.com/) | [Guide](https://e2e.com/docs) | [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | Initial | [P0 documentation review](docs/feature-comparison.md)
-- [Test size, readability and maintenance (DX-01 and DX-02)](docs/authoring.md) |
+| [Appium](https://appium.io/) | [Guide](https://appium.io/docs/en/latest/) | [appium/appium](https://github.com/appium/appium) | Initial | [P0 documentation review](docs/feature-comparison.md) |
+| [Maestro](https://maestro.dev/) | [Guide](https://docs.maestro.dev/) | [mobile-dev-inc/maestro](https://github.com/mobile-dev-inc/maestro) | Initial | [P0 documentation review](docs/feature-comparison.md) |
+| [Mobilewright](https://mobilewright.dev/) | [Guide](https://mobilewright.dev/docs/) | [mobile-next/mobilewright](https://github.com/mobile-next/mobilewright) | Initial | [P0 documentation review](docs/feature-comparison.md) |
+| [e2e](https://e2e.com/) | [Guide](https://e2e.com/docs) | [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | Initial | [P0 documentation review](docs/feature-comparison.md) |
 | [Airtest](https://airtest.netease.com/) | [Guide](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | Later | Not started |
 | [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | Later | Not started |
 
@@ -30,6 +26,7 @@ The [S01 and S05 benchmark](docs/paired-benchmark.md) compares valid login and l
 - [Comparison criteria](docs/comparison-criteria.md)
 - [Feature comparison (P0, documentation review)](docs/feature-comparison.md)
 - [Test size, readability and maintenance (DX-01 and DX-02)](docs/authoring.md)
+- [CI, parallel execution and cloud device comparison](docs/ci-cloud.md)
 - [Evaluation methodology](docs/methodology.md)
 - [Benchmark app and scenarios](docs/benchmark-app.md)
 - [Native app design and P0 acceptance checks](docs/baseline-v1.md)
