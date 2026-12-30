@@ -1,0 +1,16 @@
+platform,version,attempt,scenario,case,outcome,observation
+android,1.21.3,1,S02,choice_b,timeout,initial choice_b wait
+android,1.21.3,1,S03,delayed_button,error,initial UI Automator dump missing closing hierarchy tag
+android,1.21.3,1,S04,seed_3,timeout,initial fetch_button wait
+android,1.21.3,1,S05,087,timeout,initial row_001 wait
+android,1.21.3,1,S05,088,timeout,initial row_001 wait
+ios,1.21.3,1,S02,choice_b,passed,second Open yielded B
+ios,1.21.3,1,S03,delayed_button,passed,3378 ms lookup then Done
+ios,1.21.3,1,S04,seed_3,passed,3250 ms requested and 3408.15 ms logged with count 1
+ios,1.21.3,1,S05,087,passed,5 swipes and both detail fields matched
+ios,1.21.3,1,S05,088,passed,6 swipes and both detail fields matched
+android,1.21.3,2,S02,choice_b,passed,second Open yielded B
+android,1.21.3,2,S03,delayed_button,passed,2260 ms lookup then Done
+android,1.21.3,2,S04,seed_3,passed,3250 ms requested and 3251 ms logged with count 1
+android,1.21.3,2,S05,087,passed,7 swipes and both detail fields matched
+android,1.21.3,2,S05,088,passed,7 swipes and both detail fields matched

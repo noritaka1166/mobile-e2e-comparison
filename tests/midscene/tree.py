@@ -25,11 +25,15 @@ for node in ET.fromstring(xml).iter():
         key = node.get("name")
     if key in ("home_title", "login_error"):
         result[key] = node.get("text" if android else "label")
-    elif key in ("login_user", "login_code", "login_submit"):
+    elif key and key.startswith(("login_user", "login_code", "login_submit", "choice_", "delay",
+                                 "fetch_", "loading", "row_", "detail_")):
         if android:
             x, y, right, bottom = map(int, re.findall(r"-?\d+", node.get("bounds")))
             w, h = right - x, bottom - y
         else:
             x, y, w, h = (float(node.get(k)) for k in ("x", "y", "width", "height"))
         result[key] = {"x": round(x + w / 2), "y": round(y + h / 2)}
+        if not key.startswith("login_"):
+            result[key].update(text=node.get("text" if android else "label"),
+                               enabled=node.get("enabled") == "true")
 print(json.dumps(result))
