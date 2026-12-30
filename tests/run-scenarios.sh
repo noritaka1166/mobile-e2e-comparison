@@ -18,7 +18,10 @@ TARGET=$(node -p "String(require('$fixture').list.target).padStart(3,'0')")
 SEED=${SEED:-3}
 [[ "$SEED" =~ ^[0-4]$ ]] || exit 2
 directory=scenarios
-if [[ "$*" == S01 ]]; then
+if [[ "$*" == S01-valid ]]; then
+  directory=s01
+  set -- code
+elif [[ "$*" == S01 ]]; then
   directory=s01
   set -- code invalidCode
 fi

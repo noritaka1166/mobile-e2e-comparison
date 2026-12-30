@@ -19,6 +19,8 @@ The goal is to help developers choose a framework based on its capabilities, rel
 
 Inclusion does not imply that a framework supports every platform or feature. The feature matrix covers documentation only. See [S01](docs/s01-smoke.md), [S02–S05](docs/scenario-smoke.md), [S06–S08 and S16](docs/controls-smoke.md) and [S10](docs/display-smoke.md) for emulator and Simulator checks. The [S04 pilot](docs/s04-pilot.md) reports command times and first-attempt outcomes. The [S04 isolated benchmark](docs/s04-benchmark.md) separates first commands, warm-ups and 30 measured trials per framework and OS.
 
+The [S01 and S05 benchmark](docs/paired-benchmark.md) compares valid login and list selection across 480 measured commands.
+
 ## Comparison
 
 - [Comparison criteria](docs/comparison-criteria.md)

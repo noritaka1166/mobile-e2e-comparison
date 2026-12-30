@@ -19,6 +19,8 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 
 初期4ツールは公式資料をもとに比較しました。仮想端末での動作確認は[S01](docs/s01-smoke.md)、[S02〜S05](docs/scenario-smoke.md)、[S06〜S08・S16](docs/controls-smoke.md)、[S10の画面サイズ別検証](docs/display-smoke.md)にまとめています。[S04の予備測定](docs/s04-pilot.md)では、コマンドの実行時間とリトライなしの成否を集計しました。[S04の本測定](docs/s04-benchmark.md)では、ツール・OSごとに専用端末を用意し、初回、ウォームアップ5回、本測定30回を分けて集計しています。
 
+[S01・S05の本測定](docs/paired-benchmark.md)では、正常ログインと一覧選択を計480回実行し、OS・操作別に比較しました。
+
 ## ドキュメント
 
 - [比較項目](docs/comparison-criteria.md)

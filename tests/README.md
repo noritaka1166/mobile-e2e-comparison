@@ -92,3 +92,7 @@ bash tests/run-s10.sh appium small
 ```
 
 Substitute each tool and each profile label (small, large or tablet). The wrapper creates a unique output directory per invocation. To reproduce the [reported S10 run](../docs/display-smoke.md), share one iOS Simulator per profile across tools in the recorded order and use one Android emulator per tool across profiles. The [S10 wrapper](run-s10.sh) runs the existing S01 valid and invalid cases and S05 without changing selectors or gestures. Inspect all three case statuses. A profile passes only when all three pass. Check display.txt against the intended profile and report device overrides separately from hardware or model-level tablet support.
+
+## S01 and S05 timings
+
+Use the [paired benchmark procedure](../docs/paired-benchmark.md). The paired runner calls S01-valid for the successful login only. The existing S01 command still runs valid and invalid credentials. S05 uses the original target and scroll bounds.

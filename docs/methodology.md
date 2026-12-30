@@ -65,3 +65,7 @@ The Android isolation check uses a new read-only boot per tool after observing d
 ## S04 isolated command benchmark
 
 Use the pilot clock boundaries and reset rules with a separate boot, installation and local server per tool and OS. Run Android in Mobilewright, Appium, Maestro, e2e order and rotate by two for iOS. Record one first command (seed 0), five warm-ups (0–4), then 30 measured commands (six cycles of 0–4). Keep all exit statuses and separate phases. A warm device retains services and app data between fresh runner processes. Compare the first command with measured seed 0 when discussing startup. This design measures command latency and observed first-attempt outcomes. It does not estimate rare failures or individual action times.
+
+## S01 and S05 paired command benchmark
+
+Use the S04 pilot clock and reset rules. Keep one freshly provisioned device per OS and framework for 40 rounds. Each round runs valid login and list selection in separate shell commands. Start with login and reverse the order each round. Validate each single-case status against the runner record before continuing. Report rounds 1–5 as pilot (including initial driver setup), 6–10 as warm-up and 11–40 as measured. Each measured case goes first 15 times. Keep failed attempts and do not retry. Android order is Appium, e2e, Mobilewright, Maestro. Rotate by two for iOS. Device services and data can persist across scenarios.
