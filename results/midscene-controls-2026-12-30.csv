@@ -1,0 +1,19 @@
+platform,version,attempt,scenario,case,outcome,observation
+android,1.21.3,1,S06,missing,passed,external lookup timeout 8141 ms count 0
+android,1.21.3,1,S06,disabled,failed,tap returned after lookup in 2970 ms count 0
+android,1.21.3,1,S07,repeat,passed,0 changed pixels and 0 unexpected
+android,1.21.3,1,S07,color,passed,28224 changed pixels and 0 unexpected
+android,1.21.3,1,S07,shift,passed,1680 changed pixels at 5 px and 0 unexpected
+android,1.21.3,1,S08,unicode,passed,text and UTF-8 hex matched via yadb
+ios,1.21.3,1,S06,missing,passed,external lookup timeout 7000 ms count 0
+ios,1.21.3,1,S06,disabled,failed,tap returned after lookup in 771 ms count 0
+ios,1.21.3,1,S07,baseline,failed,base PNG failed solid fixture color check
+ios,1.21.3,1,S07,repeat,not_evaluated,baseline rejected
+ios,1.21.3,1,S07,color,not_evaluated,baseline rejected
+ios,1.21.3,1,S07,shift,not_evaluated,baseline rejected
+ios,1.21.3,1,S08,unicode,failed,default text and UTF-8 hex both failed
+ios,1.21.3,2,S07,repeat,passed,WDA quality 0 with 0 changed pixels and 0 unexpected
+ios,1.21.3,2,S07,color,passed,WDA quality 0 with 36864 changed pixels and 0 unexpected
+ios,1.21.3,2,S07,shift,passed,WDA quality 0 with 2304 changed pixels at 6 px and 0 unexpected
+ios,1.21.3,2,S08,unicode,failed,default checks failed and saved hex unavailable or empty
+ios,1.21.3,2,S08,sequential,passed,text and UTF-8 hex matched
