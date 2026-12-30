@@ -6,6 +6,17 @@ A reproducible, independent comparison of end-to-end testing frameworks for Andr
 
 The goal is to help developers choose a framework based on its capabilities, reliability, performance, portability, and maintenance cost, rather than a single overall ranking.
 
+## Choosing a framework
+
+The [selection guide and comparison tables](docs/selection-guide.md) cover command timings, test size, diagnostics and the evidence for CI and AI integrations.
+
+| Workflow | Lowest Android P50 | Lowest iOS P50 |
+| --- | --- | --- |
+| Valid login and mock response | Mobilewright | Appium |
+| List selection | e2e | Mobilewright |
+
+All 720 measured commands passed on dedicated virtual devices, with 30 attempts per condition. Separate checks found failures when changing display profiles or sharing an emulator.
+
 ## Frameworks
 
 | Framework | Official docs | GitHub | Priority | Evaluation |
@@ -38,10 +49,11 @@ The [S01 and S05 benchmark](docs/paired-benchmark.md) compares valid login and l
 ## Roadmap
 
 - [x] Define the initial scope and evaluation methodology.
-- [ ] Verify framework specifications using versioned primary sources.
+- [x] Review P0 specifications for the initial four frameworks.
 - [x] Build a deterministic benchmark app for Android and iOS.
-- [ ] Implement equivalent scenarios using the initial frameworks.
-- [ ] Run functional and performance evaluations.
+- [x] Implement the P0 scenarios for all four initial frameworks.
+- [x] Run P0 virtual-device checks and time S01, S04 and S05.
+- [ ] Evaluate physical devices, parallel execution and AI runs.
 - [ ] Publish reproducible results, including limitations and failures.
 - [ ] Evaluate additional frameworks and periodically repeat measurements.
 
