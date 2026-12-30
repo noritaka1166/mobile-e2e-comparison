@@ -25,8 +25,8 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 | [Maestro](https://maestro.dev/) | [ガイド](https://docs.maestro.dev/) | [mobile-dev-inc/maestro](https://github.com/mobile-dev-inc/maestro) | 初期 | [P0 仕様調査済み](docs/feature-comparison.md) |
 | [Mobilewright](https://mobilewright.dev/) | [ガイド](https://mobilewright.dev/docs/) | [mobile-next/mobilewright](https://github.com/mobile-next/mobilewright) | 初期 | [P0 仕様調査済み](docs/feature-comparison.md) |
 | [e2e](https://e2e.com/) | [ガイド](https://e2e.com/docs) | [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | 初期 | [P0 仕様調査済み](docs/feature-comparison.md) |
-| [Airtest](https://airtest.netease.com/) | [ガイド](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | 後続 | 未着手 |
-| [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | 後続 | 未着手 |
+| [Airtest](https://airtest.netease.com/) | [ガイド](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | 後続 | [P0仕様調査済み・実行未検証](docs/visual-tools.md) |
+| [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | 後続 | [P0仕様調査済み・実行未検証](docs/visual-tools.md) |
 
 初期4ツールは公式資料をもとに比較しました。仮想端末での動作確認は[S01](docs/s01-smoke.md)、[S02〜S05](docs/scenario-smoke.md)、[S06〜S08・S16](docs/controls-smoke.md)、[S10の画面サイズ別検証](docs/display-smoke.md)にまとめています。[S04の予備測定](docs/s04-pilot.md)では、コマンドの実行時間とリトライなしの成否を集計しました。[S04の本測定](docs/s04-benchmark.md)では、ツール・OSごとに専用端末を用意し、初回、ウォームアップ5回、本測定30回を分けて集計しています。
 
@@ -39,6 +39,7 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 - [テストコードの記述量・可読性・保守性（DX-01・DX-02、英語）](docs/authoring.md)
 - [CI/CD・並列実行・クラウド実機の比較（英語）](docs/ci-cloud.md)
 - [AIによるテスト生成・MCP連携・キャッシュ再生・自己修復（英語）](docs/ai-comparison.md)
+- [Airtest・Midscene.jsの仕様比較（英語）](docs/visual-tools.md)
 - [検証方法・評価基準](docs/methodology.md)
 - [検証用アプリ・テストシナリオ](docs/benchmark-app.md)
 - [ネイティブ検証アプリの設計とP0の合格条件（英語）](docs/baseline-v1.md)
@@ -55,6 +56,8 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 - [x] 仮想端末でのP0動作確認とS01・S04・S05の性能測定
 - [ ] 実機・並列実行・AI実行の検証
 - [ ] 根拠・制約を含めた結果公開
+- [x] Airtest・Midscene.jsのP0仕様調査
+- [ ] Airtest・Midscene.jsの動作確認
 - [ ] 比較ツールの追加・定期再検証
 
 ## ライセンス

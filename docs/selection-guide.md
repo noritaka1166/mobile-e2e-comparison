@@ -12,6 +12,13 @@
 | Review steps in a single YAML file | Maestro | Launch, steps and checks sit together. It had the longest P50 in all six cells and repeats the app ID in nine files. |
 | Experiment with repair of recorded AI actions | e2e | The [AI review](ai-comparison.md) documents a live handoff. Recovery, accuracy and cost remain untested. |
 
+## Image matching and AI-driven tasks
+
+[Airtest and Midscene.js](visual-tools.md) have documentation reviews only. Neither is included in the timing tables.
+
+- **Airtest** is a candidate for stable visual targets in games or apps without usable IDs. Test similar images and resized screens for false matches. The core image workflow requires no generative model. Poco is a separate hierarchy library.
+- **Midscene.js** is a candidate for natural-language actions and visual checks. A cached plan can still require model calls for mobile location and assertions. Review screenshot handling and cost before a trial.
+
 ## Command timings
 
 Seconds per successful command, **P50 / P95**. Bold pairs have the lowest P50 in that row. Each tool ran 30 measured commands per row with no retries. P50 and P95 are the 15th and 29th observations in ascending order. All **720 measured attempts passed**. This sample cannot establish equivalent long-term reliability.

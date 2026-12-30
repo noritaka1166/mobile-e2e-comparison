@@ -1,5 +1,7 @@
 # Mobile E2E feature comparison
 
+[Separate review of Airtest and Midscene.js](visual-tools.md) · Documentation only.
+
 [Criteria](comparison-criteria.md) · [Methodology](methodology.md) · [Scenarios](benchmark-app.md)
 
 First documentation review of all 22 P0 criteria, accessed **2026-12-29**. Scope is deterministic Android and iOS testing. No device, CI or cloud runs were performed. AI goals and replay are covered in a [separate documentation review](ai-comparison.md).

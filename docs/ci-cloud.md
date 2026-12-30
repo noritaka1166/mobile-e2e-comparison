@@ -1,5 +1,7 @@
 # CI, parallel execution and hosted devices · 2026-12-30
 
+[Separate review of Airtest and Midscene.js](visual-tools.md) · Documentation only.
+
 [Criteria](comparison-criteria.md) · [Test setup](../tests/README.md) · [Device scenarios](benchmark-app.md)
 
 **Evidence boundary.** All linked service and framework guides were reviewed on 2026-12-30. The [local stack](s01-smoke.md) is Appium 3.9.1 with UiAutomator2 8.7.3 and XCUITest 12.13.1, Maestro CLI 2.14.0, Mobilewright 1.5.0 and e2e 0.26.1 with mobile 0.13.1. Service documentation is rolling. Compatibility of these exact versions with hosted runners and optional packages remains unverified. No CI job, concurrent device run, remote connection or upload was performed. No provider credentials or paid sessions were used.

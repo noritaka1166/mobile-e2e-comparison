@@ -1,5 +1,7 @@
 # AI-assisted mobile testing · 2026-12-30
 
+[Separate review of Airtest and Midscene.js](visual-tools.md) · Documentation only.
+
 [Criteria](comparison-criteria.md) · [Methodology](methodology.md) · [S19 scenario](benchmark-app.md) · [Deterministic benchmark](paired-benchmark.md)
 
 ## Scope and evidence
