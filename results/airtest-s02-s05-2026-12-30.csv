@@ -1,0 +1,11 @@
+platform,framework,version,scenario,case,outcome,image_hits,lookup_seconds,misses,requested_ms,elapsed_ms,swipes,max_rejected,accepted,earlier_scores_ge_095
+android,airtest,1.4.3,S02,choice_b,passed,2,,,,,,,,
+android,airtest,1.4.3,S03,delayed_button,passed,,2.968,3,,,,,,
+android,airtest,1.4.3,S04,seed_3,passed,,,,3250,3251,,,,
+android,airtest,1.4.3,S05,row_087,passed,,,,,,7,0.978385,0.999997,2
+android,airtest,1.4.3,S05,row_088,passed,,,,,,7,0.97997,0.999997,4
+ios,airtest,1.4.3,S02,choice_b,passed,2,,,,,,,,
+ios,airtest,1.4.3,S03,delayed_button,passed,,3.62,5,,,,,,
+ios,airtest,1.4.3,S04,seed_3,passed,,,,3250,3422.23,,,,
+ios,airtest,1.4.3,S05,row_087,passed,,,,,,8,0.966264,1.0,3
+ios,airtest,1.4.3,S05,row_088,passed,,,,,,8,0.963991,1.0,4

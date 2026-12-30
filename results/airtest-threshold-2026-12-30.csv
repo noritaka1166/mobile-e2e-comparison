@@ -1,0 +1,9 @@
+platform,target,threshold,swipes,detail_id,detail_title,outcome
+android,087,0.95,0,007,Item 007,failed
+android,087,0.99,7,087,Item 087,passed
+android,088,0.95,0,008,Item 008,failed
+android,088,0.99,8,088,Item 088,passed
+ios,087,0.95,3,037,Item 037,failed
+ios,087,0.99,8,087,Item 087,passed
+ios,088,0.95,3,038,Item 038,failed
+ios,088,0.99,8,088,Item 088,passed

@@ -46,14 +46,18 @@ def launch(control=False):
     time.sleep(1)
 
 
-def tree():
+def hierarchy():
     if ANDROID:
         xml = run(*ADB, 'exec-out', 'uiautomator', 'dump', '/dev/tty')
         xml = xml[:xml.index('</hierarchy>') + len('</hierarchy>')]
     else:
         xml = dev.driver.source()
+    return ET.fromstring(xml)
+
+
+def tree(root=None):
     result = {}
-    for node in ET.fromstring(xml).iter():
+    for node in (hierarchy() if root is None else root).iter():
         if ANDROID:
             key = node.get('resource-id', '').removeprefix(APP + ':id/')
             if not key:
@@ -144,15 +148,21 @@ def verify(valid, control=False):
     return result
 
 
+def connect():
+    global dev
+    if ANDROID:
+        dev = init_device('Android', DEVICE, adb_path=shutil.which('adb'),
+                          cap_method='ADBCAP', touch_method='ADBTOUCH', ime_method='ADBIME')
+    else:
+        # Use a running simulator WDA HTTP service, avoiding USB device discovery.
+        dev = init_device('IOS', 'http://127.0.0.1.:8100/', cap_method='WDACAP')
+    return dev
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / 'cases.txt').open('x') as status:
-        if ANDROID:
-            dev = init_device('Android', DEVICE, adb_path=shutil.which('adb'),
-                              cap_method='ADBCAP', touch_method='ADBTOUCH', ime_method='ADBIME')
-        else:
-            # Use a running simulator WDA HTTP service, avoiding USB device discovery.
-            dev = init_device('IOS', 'http://127.0.0.1.:8100/', cap_method='WDACAP')
+        connect()
         if REF != OUT:
             result = verify(True, control=True)
             print('S16 Home verified', file=status, flush=True)
