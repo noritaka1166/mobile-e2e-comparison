@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "@midscene/android": "1.21.3",
+    "@midscene/ios": "1.21.3"
+  }
+}

@@ -1,0 +1,9 @@
+platform,version,attempt,scenario,case,outcome,observation
+android,1.21.3,1,S01,valid,failed,physical pixel taps outside logical viewport and Home absent
+android,1.21.3,1,S01,invalid,not_evaluated,stopped after valid failure
+android,1.21.3,2,S01,valid,passed,Home present and login_error absent after coordinate conversion
+android,1.21.3,2,S01,invalid,passed,Invalid code present and home_title absent
+android,1.21.3,1,S16,wrong_title,expected_failure,Node assertion Home vs Wrong home exit 1
+ios,1.21.3,1,S01,valid,passed,Home present and login_error absent
+ios,1.21.3,1,S01,invalid,passed,Invalid code present and home_title absent
+ios,1.21.3,1,S16,wrong_title,expected_failure,Node assertion Home vs Wrong home exit 1

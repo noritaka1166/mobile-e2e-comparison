@@ -26,7 +26,7 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 | [Mobilewright](https://mobilewright.dev/) | [ガイド](https://mobilewright.dev/docs/) | [mobile-next/mobilewright](https://github.com/mobile-next/mobilewright) | 初期 | [P0 仕様調査済み](docs/feature-comparison.md) |
 | [e2e](https://e2e.com/) | [ガイド](https://e2e.com/docs) | [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | 初期 | [P0 仕様調査済み](docs/feature-comparison.md) |
 | [Airtest](https://airtest.netease.com/) | [ガイド](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | 後続 | [S01・S16](docs/airtest-smoke.md) ／ [S02〜S05](docs/airtest-scenarios.md) · [S06–S08, S10](docs/airtest-controls.md) |
-| [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | 後続 | [P0仕様調査済み・実行未検証](docs/visual-tools.md) |
+| [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | 後続 | [P0仕様調査](docs/visual-tools.md) · [S01 端末操作](docs/midscene-smoke.md) |
 
 初期4ツールは公式資料をもとに比較しました。仮想端末での動作確認は[S01](docs/s01-smoke.md)、[S02〜S05](docs/scenario-smoke.md)、[S06〜S08・S16](docs/controls-smoke.md)、[S10の画面サイズ別検証](docs/display-smoke.md)にまとめています。[S04の予備測定](docs/s04-pilot.md)では、コマンドの実行時間とリトライなしの成否を集計しました。[S04の本測定](docs/s04-benchmark.md)では、ツール・OSごとに専用端末を用意し、初回、ウォームアップ5回、本測定30回を分けて集計しています。
 
@@ -58,7 +58,7 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 - [ ] 根拠・制約を含めた結果公開
 - [x] Airtest・Midscene.jsのP0仕様調査
 - [x] AirtestのP0全10シナリオを仮想端末で検証（失敗を含む）
-- [ ] Midscene.jsの動作確認
+- [ ] Midscene.jsのAI操作・判定を端末操作と分けて検証
 - [ ] 比較ツールの追加・定期再検証
 
 ## ライセンス

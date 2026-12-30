@@ -14,7 +14,7 @@
 
 ## Image matching and AI-driven tasks
 
-The [specification review](visual-tools.md) covers both tools. [Airtest S01 and S16](airtest-smoke.md) were checked on both OSes with image matching and UI-tree checks. Midscene.js has no device results. Neither is included in the timing tables.
+The [specification review](visual-tools.md) covers both tools. [Airtest S01 and S16](airtest-smoke.md) were checked on both OSes with image matching and UI-tree checks. The [Midscene.js S01 smoke](midscene-smoke.md) uses SDK input with external UI-tree location and Node assertions. AI execution remains unevaluated. Neither is included in the timing tables.
 
 - **Airtest** is a candidate for stable visual targets in games or apps without usable IDs. In the [list check](airtest-scenarios.md), a 0.95 threshold opened the wrong row four times. Only 3/18 [display checks](airtest-controls.md) passed with fixed-size templates. Verify the detail ID after tapping. The core image workflow requires no generative model. Poco is a separate hierarchy library.
 - **Midscene.js** is a candidate for natural-language actions and visual checks. A cached plan can still require model calls for mobile location and assertions. Review screenshot handling and cost before a trial.

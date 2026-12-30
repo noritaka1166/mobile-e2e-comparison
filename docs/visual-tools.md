@@ -2,7 +2,7 @@
 
 [Initial four tools](feature-comparison.md) · [Criteria](comparison-criteria.md) · [Scenarios](benchmark-app.md) · [Selection guide](selection-guide.md)
 
-**Scope.** All sources below were accessed on 2026-12-30. Reference releases are [Airtest v1.4.3](https://github.com/AirtestProject/Airtest/releases/tag/v1.4.3) and [Midscene.js v1.21.3](https://github.com/web-infra-dev/midscene/releases/tag/v1.21.3). Tagged code identifies a release. Rolling guides describe the documented workflow and may change independently. This review uses documentation only. Separate [S01 and S16](airtest-smoke.md), [S02–S05](airtest-scenarios.md) and [S06–S08 and S10](airtest-controls.md) reports cover subsequent Airtest runs on both OSes. Midscene.js remains untested. Unknown means the reviewed sources did not establish support. Not evaluated means a test is needed.
+**Scope.** All sources below were accessed on 2026-12-30. Reference releases are [Airtest v1.4.3](https://github.com/AirtestProject/Airtest/releases/tag/v1.4.3) and [Midscene.js v1.21.3](https://github.com/web-infra-dev/midscene/releases/tag/v1.21.3). Tagged code identifies a release. Rolling guides describe the documented workflow and may change independently. This review uses documentation only. Separate [S01 and S16](airtest-smoke.md), [S02–S05](airtest-scenarios.md) and [S06–S08 and S10](airtest-controls.md) reports cover subsequent Airtest runs on both OSes. The [Midscene.js S01 report](midscene-smoke.md) covers device input with external location and assertions. Agent behavior remains untested. Unknown means the reviewed sources did not establish support. Not evaluated means a test is needed.
 
 ## Choose by the evidence the test needs
 
