@@ -16,7 +16,7 @@ logzero==1.7.0
 markupsafe==3.0.4
 mss==6.1.0
 numpy==1.26.4
-opencv-contrib-python==4.6.0.66
+opencv-contrib-python==4.8.1.78
 packaging==26.4
 pillow==13.0.0
 psutil==7.2.2
