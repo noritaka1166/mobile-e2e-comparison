@@ -1,0 +1,19 @@
+platform,profile,case,outcome,detail,swipes,configuration
+android,small,code,failed,login_user-not-found,,Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,invalidCode,failed,login_user-not-found,,Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,small,S05,failed,row_087-not-found,20,Physical size: 1080x2400 Override size: 720x1280 Physical density: 420 Override density: 320
+android,large,code,failed,login_user-not-found,,Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,invalidCode,failed,login_user-not-found,,Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,large,S05,failed,row_087-not-found,20,Physical size: 1080x2400 Override size: 1080x2280 Physical density: 420 Override density: 400
+android,tablet,code,failed,login_user-not-found,,Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,invalidCode,failed,login_user-not-found,,Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+android,tablet,S05,failed,row_087-not-found,20,Physical size: 1080x2400 Override size: 1600x2560 Physical density: 420 Override density: 320
+ios,small,code,failed,login_user-not-found,,iPhone-SE-3rd-generation
+ios,small,invalidCode,failed,login_user-not-found,,iPhone-SE-3rd-generation
+ios,small,S05,failed,row_087-not-found,20,iPhone-SE-3rd-generation
+ios,large,code,passed,verified,,iPhone-16-Pro-Max
+ios,large,invalidCode,passed,verified,,iPhone-16-Pro-Max
+ios,large,S05,passed,verified,7,iPhone-16-Pro-Max
+ios,tablet,code,failed,login_user-not-found,,iPad-A16
+ios,tablet,invalidCode,failed,login_user-not-found,,iPad-A16
+ios,tablet,S05,failed,row_087-not-found,20,iPad-A16

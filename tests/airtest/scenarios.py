@@ -19,15 +19,15 @@ def require(condition, reason):
         raise AssertionError(reason)
 
 
-def launch(case):
+def launch(case, variant="base"):
     seed = SEED if case == 'S04' else 0
     if ui.ANDROID:
         ui.run(*ui.ADB, 'shell', 'am', 'force-stop', ui.APP)
         ui.run(*ui.ADB, 'shell', 'am', 'start', '-W', '-n', ui.APP + '/.MainActivity',
-               '--es', 'scenario', case, '--es', 'seed', str(seed))
+               '--es', 'scenario', case, '--es', 'seed', str(seed), '--es', 'variant', variant)
         return ui.run(*ui.ADB, 'shell', 'pidof', ui.APP).strip()
     result = ui.run(*ui.SIM, 'launch', '--terminate-running-process', ui.DEVICE,
-                    ui.APP, '-scenario', case, '-seed', str(seed))
+                    ui.APP, '-scenario', case, '-seed', str(seed), '-variant', variant)
     return result.split(':')[-1].strip()
 
 
@@ -128,10 +128,10 @@ def calibrate_rows():
     raise AssertionError('Rows not available for calibration')
 
 
-def select(number):
+def select(number, references=OUT):
     launch('S05')
     target = '%03d' % number
-    template = Template(str(OUT / ('row_' + target + '.png')), threshold=0.99)
+    template = Template(str(references / ('row_' + target + '.png')), threshold=0.99)
     for i in range(21):
         frame = ui.dev.snapshot()
         point = template.match_in(frame)
