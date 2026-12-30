@@ -25,7 +25,7 @@ All 720 measured commands passed on dedicated virtual devices, with 30 attempts 
 | [Maestro](https://maestro.dev/) | [Guide](https://docs.maestro.dev/) | [mobile-dev-inc/maestro](https://github.com/mobile-dev-inc/maestro) | Initial | [P0 documentation review](docs/feature-comparison.md) |
 | [Mobilewright](https://mobilewright.dev/) | [Guide](https://mobilewright.dev/docs/) | [mobile-next/mobilewright](https://github.com/mobile-next/mobilewright) | Initial | [P0 documentation review](docs/feature-comparison.md) |
 | [e2e](https://e2e.com/) | [Guide](https://e2e.com/docs) | [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | Initial | [P0 documentation review](docs/feature-comparison.md) |
-| [Airtest](https://airtest.netease.com/) | [Guide](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | Later | [P0 review, no runs](docs/visual-tools.md) |
+| [Airtest](https://airtest.netease.com/) | [Guide](https://airtest.readthedocs.io/en/latest/) | [AirtestProject/Airtest](https://github.com/AirtestProject/Airtest) | Later | [S01 and S16 checked](docs/airtest-smoke.md) |
 | [Midscene.js](https://www.midscenejs.com/) | [Android](https://www.midscenejs.com/platforms/android) / [iOS](https://www.midscenejs.com/platforms/ios) | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | Later | [P0 review, no runs](docs/visual-tools.md) |
 
 Inclusion does not imply that a framework supports every platform or feature. The feature matrix covers documentation only. See [S01](docs/s01-smoke.md), [S02–S05](docs/scenario-smoke.md), [S06–S08 and S16](docs/controls-smoke.md) and [S10](docs/display-smoke.md) for emulator and Simulator checks. The [S04 pilot](docs/s04-pilot.md) reports command times and first-attempt outcomes. The [S04 isolated benchmark](docs/s04-benchmark.md) separates first commands, warm-ups and 30 measured trials per framework and OS.
@@ -57,7 +57,8 @@ The [S01 and S05 benchmark](docs/paired-benchmark.md) compares valid login and l
 - [ ] Evaluate physical devices, parallel execution and AI runs.
 - [ ] Publish reproducible results, including limitations and failures.
 - [x] Review Airtest and Midscene.js against the P0 criteria.
-- [ ] Verify Airtest and Midscene.js on devices.
+- [x] Check Airtest S01 and S16 on Android and iOS virtual devices.
+- [ ] Verify remaining Airtest scenarios and Midscene.js on devices.
 - [ ] Evaluate additional frameworks and periodically repeat measurements.
 
 ## License

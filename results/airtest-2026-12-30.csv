@@ -1,0 +1,7 @@
+platform,framework,version,scenario,case,threshold,min_action_match,expected_match,opposite_match,outcome,process_exit
+android,airtest,1.4.3,S01,code,.95,0.999962,1.000000,0.304254,passed,0
+android,airtest,1.4.3,S01,invalidCode,.95,0.999981,1.000000,0.694210,passed,0
+android,airtest,1.4.3,S16,wrongTitle,.95,0.999988,1.000000,0.304254,expected-failure,1
+ios,airtest,1.4.3,S01,code,.95,0.999929,1.000000,0.324688,passed,0
+ios,airtest,1.4.3,S01,invalidCode,.95,0.999929,1.000000,0.722705,passed,0
+ios,airtest,1.4.3,S16,wrongTitle,.95,0.999998,1.000000,0.324686,expected-failure,1

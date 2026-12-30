@@ -96,3 +96,7 @@ Substitute each tool and each profile label (small, large or tablet). The wrappe
 ## S01 and S05 timings
 
 Use the [paired benchmark procedure](../docs/paired-benchmark.md). The paired runner calls S01-valid for the successful login only. The existing S01 command still runs valid and invalid credentials. S05 uses the original target and scroll bounds.
+
+## Airtest · S01 and S16
+
+Follow the [separate Python setup and control procedure](../docs/airtest-smoke.md). The four-tool shell runner does not dispatch Airtest.
