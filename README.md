@@ -27,6 +27,7 @@ The [S01 and S05 benchmark](docs/paired-benchmark.md) compares valid login and l
 - [Feature comparison (P0, documentation review)](docs/feature-comparison.md)
 - [Test size, readability and maintenance (DX-01 and DX-02)](docs/authoring.md)
 - [CI, parallel execution and cloud device comparison](docs/ci-cloud.md)
+- [AI authoring, MCP, replay and self-healing](docs/ai-comparison.md)
 - [Evaluation methodology](docs/methodology.md)
 - [Benchmark app and scenarios](docs/benchmark-app.md)
 - [Native app design and P0 acceptance checks](docs/baseline-v1.md)

@@ -27,6 +27,7 @@ Android・iOSアプリ向けE2Eテストフレームワークを、公平かつ�
 - [機能比較表（P0・公式資料に基づく比較、英語）](docs/feature-comparison.md)
 - [テストコードの記述量・可読性・保守性（DX-01・DX-02、英語）](docs/authoring.md)
 - [CI/CD・並列実行・クラウド実機の比較（英語）](docs/ci-cloud.md)
+- [AIによるテスト生成・MCP連携・キャッシュ再生・自己修復（英語）](docs/ai-comparison.md)
 - [検証方法・評価基準](docs/methodology.md)
 - [検証用アプリ・テストシナリオ](docs/benchmark-app.md)
 - [ネイティブ検証アプリの設計とP0の合格条件（英語）](docs/baseline-v1.md)

@@ -2,7 +2,7 @@
 
 [Criteria](comparison-criteria.md) · [Methodology](methodology.md) · [Scenarios](benchmark-app.md)
 
-First documentation review of all 22 P0 criteria, accessed **2026-12-29**. Scope is deterministic Android and iOS testing. No device, CI or cloud runs were performed. AI goals and replay are outside this baseline.
+First documentation review of all 22 P0 criteria, accessed **2026-12-29**. Scope is deterministic Android and iOS testing. No device, CI or cloud runs were performed. AI goals and replay are covered in a [separate documentation review](ai-comparison.md).
 
 **How to read the tables.** Each column uses the version references below. Source links accompany each group. Unqualified capabilities are documented only, using the framework or its required engine. Optional integrations and external tools are named separately. **Unknown** means insufficient evidence. **Not evaluated** means a run is needed. Examples are selective. Omissions do not establish lack of support.
 
