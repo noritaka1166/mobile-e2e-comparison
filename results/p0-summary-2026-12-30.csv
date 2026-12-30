@@ -1,0 +1,13 @@
+tool,version,platform,S01_valid,S01_invalid,S02,S03,S04,S05,S06_missing,S06_disabled,S07,S08,S16_failure_source,S10_small_of_3,S10_large_of_3,S10_tablet_of_3,S10_total_of_9
+Appium,3.9.1,android,P,P,P,P,P,P,lookup-error,returned,P,P,Node,3,3,1,7
+Appium,3.9.1,ios,R,P,P,P,P,P,lookup-error,returned,P,P,Node,3,3,3,9
+Maestro,2.14.0,android,P,P,P,P,P,P,lookup-error,returned,P,P,Maestro,3,2,1,6
+Maestro,2.14.0,ios,P,P,P,P,P,P,lookup-error,returned,P,P,Maestro,3,3,3,9
+Mobilewright,1.5.0,android,R,R,B,B,B,B,lookup-error,timeout,P,P,Mobilewright,3,3,1,7
+Mobilewright,1.5.0,ios,P,P,R,P,P,P,lookup-error,timeout,P,P,Mobilewright,3,3,3,9
+e2e,0.26.1,android,R,R,B,B,B,B,lookup-error,returned,P,P,e2e,3,3,1,7
+e2e,0.26.1,ios,R,P,P,P,P,P,lookup-error,returned,P,P,e2e,3,3,3,9
+Airtest,1.4.3,android,P,P,P,P,P,P,image-timeout,returned,P,mixed,Airtest,0,0,0,0
+Airtest,1.4.3,ios,P,P,P,P,P,P,image-timeout,returned,R,R,Airtest,0,3,0,3
+Midscene.js,1.21.3,android,R,R,R,R,R,R,external-timeout,returned,P,P,Node,3,3,3,9
+Midscene.js,1.21.3,ios,P,P,P,P,P,P,external-timeout,returned,R,sequential,Node,3,2,2,7

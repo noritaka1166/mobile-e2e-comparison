@@ -1,6 +1,6 @@
 # モバイルE2Eテストの選び方 · 2026-12-30
 
-[English](selection-guide.md) · [仕様比較](feature-comparison.md) · [測定方法](methodology.md)
+[English](selection-guide.md) · [仕様比較](feature-comparison.md) · [測定方法](methodology.md) · [6ツールのP0実測比較](p0-results.ja.md)
 
 ## 用途別の候補
 

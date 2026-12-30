@@ -1,6 +1,6 @@
 # Choosing a mobile E2E framework · 2026-12-30
 
-[日本語](selection-guide.ja.md) · [Specifications](feature-comparison.md) · [Method](methodology.md)
+[日本語](selection-guide.ja.md) · [Specifications](feature-comparison.md) · [Method](methodology.md) · [Six-tool P0 results](p0-results.md)
 
 ## Where to start
 
