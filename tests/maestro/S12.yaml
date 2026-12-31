@@ -1,0 +1,16 @@
+appId: org.mobilee2e.benchmark
+---
+- runFlow:
+    when:
+      true: ${VARIANT != "recover"}
+    commands:
+      - assertVisible:
+          id: ".*permission_status"
+          text: "Ready"
+      - tapOn:
+          id: ".*permission_request"
+      - tapOn:
+          text: "${CHOICE}"
+- assertVisible:
+    id: ".*permission_status"
+    text: "${EXPECTED}"

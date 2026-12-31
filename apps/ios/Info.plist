@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0">
 <dict>
+    <key>NSLocationWhenInUseUsageDescription</key><string>Test the permission dialog without reading your location.</string>
     <key>CFBundleIdentifier</key><string>org.mobilee2e.benchmark</string>
     <key>CFBundleExecutable</key><string>Benchmark</string>
     <key>CFBundleName</key><string>Benchmark</string>

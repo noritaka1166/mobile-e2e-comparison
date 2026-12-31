@@ -12,6 +12,8 @@ The [six-tool P0 results](docs/p0-results.md) compare all ten scenarios on Andro
 
 [S11 WebView checks](docs/hybrid.md) follow a native button into a bundled HTML form and verify the submitted value back on the native screen.
 
+[S12 permission checks](docs/permissions.md) compare granting and denying location access and relaunching after an external grant.
+
 [S18 layout change](docs/layout-change.md) compares the test maintenance needed after widening the login form margins.
 
 The [selection guide and comparison tables](docs/selection-guide.md) cover command timings, test size, diagnostics and the evidence for CI and AI integrations.

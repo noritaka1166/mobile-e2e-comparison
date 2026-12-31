@@ -1,0 +1,55 @@
+platform,tool,version,scenario,case,attempt,batch,exit_code,outcome,observation
+android,appium,3.9.1,S12,allow,1,initial,0,passed,Granted
+android,appium,3.9.1,S12,deny,1,initial,1,failed,stale button reference
+android,appium,3.9.1,S12,recover,1,initial,0,not_evaluated,Granted; preceding denial unverified
+android,maestro,2.14.0,S12,allow,1,initial,0,passed,Granted
+android,maestro,2.14.0,S12,deny,1,initial,0,passed,Denied
+android,maestro,2.14.0,S12,recover,1,initial,0,passed,Granted
+android,e2e,0.26.1,S12,allow,1,initial,0,passed,Granted
+android,e2e,0.26.1,S12,deny,1,initial,0,passed,Denied
+android,e2e,0.26.1,S12,recover,1,initial,0,passed,Granted
+android,mobilewright,1.5.0,S12,allow,1,initial,0,passed,Granted
+android,mobilewright,1.5.0,S12,deny,1,initial,0,passed,Denied
+android,mobilewright,1.5.0,S12,recover,1,initial,0,passed,Granted
+android,appium,3.9.1,S12,allow,2,recheck,0,passed,Granted
+android,appium,3.9.1,S12,deny,2,recheck,0,passed,Denied
+android,appium,3.9.1,S12,recover,2,recheck,0,passed,Granted
+ios,appium,3.9.1,S12,allow,1,initial,1,failed,prompt button not located
+ios,appium,3.9.1,S12,deny,1,initial,1,failed,prompt button not located
+ios,appium,3.9.1,S12,recover,1,initial,0,not_evaluated,Granted; preceding denial unverified
+ios,maestro,2.14.0,S12,allow,1,initial,1,failed,status assertion failed
+ios,maestro,2.14.0,S12,deny,1,initial,1,failed,status assertion failed
+ios,maestro,2.14.0,S12,recover,1,initial,1,not_evaluated,status assertion failed; preceding denial unverified
+ios,e2e,0.26.1,S12,allow,1,initial,1,failed,status not visible
+ios,e2e,0.26.1,S12,deny,1,initial,1,failed,status not visible
+ios,e2e,0.26.1,S12,recover,1,initial,1,not_evaluated,status not visible; preceding denial unverified
+ios,mobilewright,1.5.0,S12,allow,1,initial,1,failed,foreground timeout
+ios,mobilewright,1.5.0,S12,deny,1,initial,1,failed,foreground timeout
+ios,mobilewright,1.5.0,S12,recover,1,initial,1,not_evaluated,foreground timeout; preceding denial unverified
+ios,appium,3.9.1,S12,allow,2,recheck,0,passed,Granted
+ios,appium,3.9.1,S12,deny,2,recheck,0,passed,Denied
+ios,appium,3.9.1,S12,recover,2,recheck,0,passed,Granted
+ios,maestro,2.14.0,S12,allow,2,recheck,0,passed,Granted
+ios,maestro,2.14.0,S12,deny,2,recheck,0,passed,Denied
+ios,maestro,2.14.0,S12,recover,2,recheck,0,passed,Granted
+ios,e2e,0.26.1,S12,allow,2,recheck,0,passed,Granted
+ios,e2e,0.26.1,S12,deny,2,recheck,0,passed,Denied
+ios,e2e,0.26.1,S12,recover,2,recheck,0,passed,Granted
+ios,mobilewright,1.5.0,S12,allow,2,recheck,0,passed,Granted
+ios,mobilewright,1.5.0,S12,deny,2,recheck,0,passed,Denied
+ios,mobilewright,1.5.0,S12,recover,2,recheck,0,passed,Granted
+android,airtest,1.4.3,S12,allow,1,tree-assisted,0,passed,Granted
+android,airtest,1.4.3,S12,deny,1,tree-assisted,0,passed,Denied
+android,airtest,1.4.3,S12,recover,1,tree-assisted,0,passed,Granted
+android,midscene,1.21.3,S12,allow,1,tree-assisted,0,passed,Granted
+android,midscene,1.21.3,S12,deny,1,tree-assisted,0,passed,Denied
+android,midscene,1.21.3,S12,recover,1,tree-assisted,0,passed,Granted
+ios,airtest,1.4.3,S12,allow,1,tree-assisted,,blocked,WDA address resolution before calibration
+ios,airtest,1.4.3,S12,deny,1,tree-assisted,,blocked,WDA address resolution before calibration
+ios,airtest,1.4.3,S12,recover,1,tree-assisted,,blocked,WDA address resolution before calibration
+ios,midscene,1.21.3,S12,allow,1,tree-assisted,0,passed,Granted
+ios,midscene,1.21.3,S12,deny,1,tree-assisted,0,passed,Denied
+ios,midscene,1.21.3,S12,recover,1,tree-assisted,0,passed,Granted
+ios,airtest,1.4.3,S12,allow,2,tree-assisted,0,passed,Granted
+ios,airtest,1.4.3,S12,deny,2,tree-assisted,0,passed,Denied
+ios,airtest,1.4.3,S12,recover,2,tree-assisted,0,passed,Granted

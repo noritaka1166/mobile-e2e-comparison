@@ -4,6 +4,37 @@ import { android, request, visible, find } from './session.mjs'
 
 const { SCENARIO, TARGET } = process.env
 const tap = async id => request(await visible(id) + '/click', {})
+async function choosePermission(variant, pattern) {
+  const end = performance.now() + Number(process.env.DEADLINE)
+  if (android) {
+    const choice = variant === 'allow' ? '@text="While using the app"'
+      : '@text="Don\'t allow" or @text="Don’t allow"'
+    do {
+      const matches = await request('/elements', {
+        using: 'xpath', value: '//android.widget.Button[' + choice + ']'
+      })
+      if (matches.length === 1) {
+        const id = matches[0]['element-6066-11e4-a52e-4f735466cecf']
+        return request('/element/' + id + '/click', {})
+      }
+      await new Promise(resolve => setTimeout(resolve, 150))
+    } while (performance.now() < end)
+  } else {
+    const alert = args => request('/execute/sync', { script: 'mobile: alert', args: [args] })
+    do {
+      let buttons = []
+      try {
+        buttons = await alert({ action: 'getButtons' })
+      } catch (error) {
+        if (!/no (such |open )?alert|alert is not present/i.test(error.message)) throw error
+      }
+      const label = buttons.find(name => pattern.test(name))
+      if (label) return alert({ action: variant === 'deny' ? 'dismiss' : 'accept', buttonLabel: label })
+      await new Promise(resolve => setTimeout(resolve, 150))
+    } while (performance.now() < end)
+  }
+  throw Error('Missing permission choice: ' + variant)
+}
 async function choices() {
   const attr = android ? '@text' : '@label'
   const buttons = android ? '//*' : '//XCUIElementTypeButton'
@@ -86,6 +117,16 @@ try {
         assert.equal(await request(await visible(id) + '/text'), expected)
       }
       break
+    case 'S12': {
+      const { VARIANT, CHOICE, EXPECTED } = process.env
+      if (VARIANT !== 'recover') {
+        await visible('permission_status', 'Ready')
+        await tap('permission_request')
+        await choosePermission(VARIANT, new RegExp(CHOICE))
+      }
+      await visible('permission_status', EXPECTED)
+      break
+    }
     case 'S11':
       await tap('hybrid_open')
       for (const label of ['Blue', 'Submit']) {

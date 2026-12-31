@@ -110,3 +110,7 @@ The [layout study](../docs/layout-change.md) builds separate apps and reuses S01
 ## S11 · Native to WebView and back
 
 See the [S11 report and commands](../docs/hybrid.md) for all six implementations. The four-tool wrapper accepts S11 explicitly. It is excluded from the default S02–S05 batch. Airtest needs a new template output directory. Midscene.js also has a default-color control.
+
+## S12 · Location authorization
+
+The [S12 procedure](../docs/permissions.md) changes only the benchmark app's authorization on dedicated virtual devices. The wrapper expands S12 into allow, deny and recover. A successful recover command alone verifies a launch with a grant. Require the preceding denial check to pass before reporting recovery.

@@ -1,4 +1,5 @@
 import UIKit
+import CoreLocation
 import WebKit
 
 @main
@@ -37,6 +38,8 @@ class Screen: UIViewController, UITableViewDataSource, UITableViewDelegate {
     private let stack = UIStackView()
     private var rows: [String] = []
     private let table = UITableView()
+    private var locationManager: CLLocationManager?
+    private var permissionStatus: UILabel?
     private var startDelay: (() -> Void)?
 
     override func viewDidLoad() {
@@ -79,6 +82,12 @@ class Screen: UIViewController, UITableViewDataSource, UITableViewDelegate {
         NSLog("Benchmark fixture=1 scenario=%@", scenario)
         switch scenario {
         case "S01", "S16": login(f.login)
+        case "S12":
+            let manager = CLLocationManager()
+            locationManager = manager
+            permissionStatus = label("permission_status", permissionText(manager))
+            manager.delegate = self
+            button("permission_request", "Request access") { manager.requestWhenInUseAuthorization() }
         case "S11": button("hybrid_open", "Open form") { [weak self] in self?.hybrid() }
         case "S02":
             let result = label("choice_result", "Pending")
@@ -264,5 +273,20 @@ extension Screen: WKNavigationDelegate {
               ["red", "blue"].contains(color) else { return }
         clear()
         label("hybrid_result", "Saved " + color)
+    }
+}
+
+extension Screen: CLLocationManagerDelegate {
+    private func permissionText(_ manager: CLLocationManager) -> String {
+        switch manager.authorizationStatus {
+        case .notDetermined: return "Ready"
+        case .authorizedAlways, .authorizedWhenInUse: return "Granted"
+        case .denied: return "Denied"
+        default: return "Unavailable"
+        }
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        permissionStatus?.text = permissionText(manager)
     }
 }

@@ -14,7 +14,7 @@ python3 - "$tmp" <<'PY'
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 items = json.loads((root/'assets/baseline-v1.json').read_text())['list']
-ids = """hybrid_open hybrid_web hybrid_result config_error login_user login_code login_submit login_error home_title
+ids = """permission_status permission_request hybrid_open hybrid_web hybrid_result config_error login_user login_code login_submit login_error home_title
 choice_a choice_b choice_c group_b choice_result delay_ready delayed_button delay_result
 fetch_button loading fetch_count fetch_result detail_id detail_title blocked_button
 blocked_count visual_panel unicode_input unicode_save unicode_value unicode_bytes""".split()

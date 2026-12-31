@@ -67,6 +67,7 @@ class MainActivity : Activity() {
         }
         Log.i("Benchmark", "fixture=1 scenario=$scenario")
         when (scenario) {
+            "S12" -> permission()
             "S11" -> button(R.id.hybrid_open, "Open form") { hybrid() }
             "S01", "S16" -> login()
             "S02" -> choices()
@@ -98,6 +99,24 @@ class MainActivity : Activity() {
             else -> label(R.id.config_error, "Invalid configuration")
         }
     }
+    private val locationPermission = android.Manifest.permission.ACCESS_COARSE_LOCATION
+    private fun allowed() = checkSelfPermission(locationPermission) ==
+        android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    private fun permission() {
+        label(R.id.permission_status, if (allowed()) "Granted" else "Ready")
+        button(R.id.permission_request, "Request access") {
+            requestPermissions(arrayOf(locationPermission), 12)
+        }
+    }
+
+    override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
+        super.onRequestPermissionsResult(code, permissions, results)
+        if (code == 12 && results.isNotEmpty()) {
+            findViewById<TextView>(R.id.permission_status).text = if (allowed()) "Granted" else "Denied"
+        }
+    }
+
     private fun hybrid() {
         page.removeAllViews()
         val web = add(WebView(this), R.id.hybrid_web)

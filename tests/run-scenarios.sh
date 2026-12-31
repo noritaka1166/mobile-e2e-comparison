@@ -39,6 +39,7 @@ echo "$out"
 cases=()
 for id in "$@"; do
   case "$id" in
+    S12) cases+=(S12-allow S12-deny S12-recover) ;;
     S06) cases+=(S06-missing S06-disabled) ;;
     S07) cases+=(S07-base S07-color S07-shift) ;;
     *) cases+=("$id") ;;
@@ -60,7 +61,7 @@ for CASE in "${cases[@]}"; do
       file=s01
       flow=s01
       ;;
-    S02|S03|S04|S05|S06-missing|S06-disabled|S07-base|S07-color|S07-shift|S08|S11|S16)
+    S02|S03|S04|S05|S06-missing|S06-disabled|S07-base|S07-color|S07-shift|S08|S11|S12-allow|S12-deny|S12-recover|S16)
       SCENARIO=${CASE%%-*}
       if [[ "$CASE" == *-* ]]; then VARIANT=${CASE#*-}; fi
       if [[ "$CASE" == S16 ]]; then
@@ -81,6 +82,20 @@ for CASE in "${cases[@]}"; do
   fi
   status=0
   (
+    if [[ ${SCENARIO:-} == S12 ]]; then
+      bash prepare-permission.sh "$VARIANT" || exit 2
+      export EXPECTED=Granted CHOICE='^(While using the app|Allow While Using App|アプリの使用中は許可)$'
+      if [[ $VARIANT == deny ]]; then
+        export EXPECTED=Denied CHOICE='^(Don.t [Aa]llow|許可しない)$'
+      fi
+      if [[ $tool == maestro ]]; then
+        if [[ $PLATFORM == android ]]; then
+          adb -s "$DEVICE_ID" shell am start -W -n "$APP_ID/.MainActivity" --es scenario S12 || exit 2
+        else
+          xcrun simctl launch "$DEVICE_ID" "$APP_ID" -scenario S12 || exit 2
+        fi
+      fi
+    fi
     cd "$tool" || exit 2
     case "$tool" in
       appium) node "$file.mjs" ;;
@@ -88,6 +103,7 @@ for CASE in "${cases[@]}"; do
         env_args=(-e "SEED=$SEED" -e "TARGET=$TARGET")
         case "${SCENARIO:-}" in
           S06|S07) env_args=(-e "VARIANT=$VARIANT") ;;
+          S12) env_args=(-e "VARIANT=$VARIANT" -e "CHOICE=$CHOICE" -e "EXPECTED=$EXPECTED") ;;
           S08) env_args=(-e "SAMPLE=$SAMPLE" -e "HEX=$HEX") ;;
         esac
         if [[ "$file" == s01 || "$CASE" == S16 ]]; then

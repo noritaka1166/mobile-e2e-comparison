@@ -34,3 +34,7 @@ Pass Android extras as strings with `--es` and iOS arguments with a single dash.
 ## S11 · Embedded form
 
 Both builds include [hybrid.html](fixtures/hybrid.html). Use the S04 commands above with S11 and omit the seed. Choose Blue and submit to see Saved blue on the native screen. On a new launch, submit without changing the selection to see Saved red. The [S11 procedure](../docs/hybrid.md) uses BENCHMARK_OUT to preserve older builds. A separate Android output directory creates its own debug key, so install on a clean test device.
+
+## S12 · Permission prompt
+
+Use a disposable emulator or Simulator. Launch S12 with no seed. Tap Request access and choose foreground access or denial. The status changes to Granted or Denied. No location updates are requested. Follow the [permission procedure](../docs/permissions.md) to reset authorization for the benchmark app between cases.

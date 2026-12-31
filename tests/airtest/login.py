@@ -148,14 +148,14 @@ def verify(valid, control=False):
     return result
 
 
-def connect():
+def connect(wda_url='http://127.0.0.1.:8100/'):
     global dev
     if ANDROID:
         dev = init_device('Android', DEVICE, adb_path=shutil.which('adb'),
                           cap_method='ADBCAP', touch_method='ADBTOUCH', ime_method='ADBIME')
     else:
         # Use a running simulator WDA HTTP service, avoiding USB device discovery.
-        dev = init_device('IOS', 'http://127.0.0.1.:8100/', cap_method='WDACAP')
+        dev = init_device('IOS', wda_url, cap_method='WDACAP')
     return dev
 
 

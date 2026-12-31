@@ -10,6 +10,14 @@ test(scenario, async ({ screen, app }) => {
     await expect(byId(id)).toHaveText(text)
   }
   switch (scenario) {
+    case 'S12':
+      if (process.env.VARIANT !== 'recover') {
+        await check('permission_status', 'Ready')
+        await byId('permission_request').tap()
+        await screen.getByText(new RegExp(process.env.CHOICE!)).tap()
+      }
+      await check('permission_status', process.env.EXPECTED!)
+      break
     case 'S11':
       await byId('hybrid_open').tap()
       await screen.getByText(/^Blue$/).tap()

@@ -17,7 +17,8 @@ else:
         xml = json.load(response)["value"]
 
 hybrid = sys.argv[1:] == ["--hybrid"]
-prefixes = ("login_user", "login_code", "login_submit", "choice_", "delay",
+permission = sys.argv[1:] == ["--permission"]
+prefixes = ("permission_request", "login_user", "login_code", "login_submit", "choice_", "delay",
             "fetch_", "loading", "row_", "detail_", "blocked_",
             "unicode_input", "unicode_save", "unicode_bytes", "unicode_value")
 result = {}
@@ -31,9 +32,15 @@ for node in ET.fromstring(xml).iter():
     title = (node.get("text") or node.get("content-desc")) if android else node.get("label")
     if hybrid and title in ("Blue", "Submit"):
         key = title
-    if key in ("home_title", "login_error", "hybrid_result"):
+    if permission and title:
+        key = {"while using the app": "allow", "allow while using app": "allow",
+               "アプリの使用中は許可": "allow", "許可しない": "deny",
+               "don't allow": "deny"}.get(title.lower().replace("’", "'"), key)
+    if key in ("permission_status", "home_title", "login_error", "hybrid_result"):
         result[key] = node.get("text" if android else "label")
-    elif (hybrid and key in ("hybrid_open", "Blue", "Submit")) or (key and key.startswith(prefixes)):
+    elif ((permission and key in ("allow", "deny"))
+          or (hybrid and key in ("hybrid_open", "Blue", "Submit"))
+          or (key and key.startswith(prefixes))):
         if android:
             x, y, right, bottom = map(int, re.findall(r"-?\d+", node.get("bounds")))
             w, h = right - x, bottom - y
