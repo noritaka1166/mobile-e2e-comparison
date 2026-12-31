@@ -10,6 +10,8 @@ The goal is to help developers choose a framework based on its capabilities, rel
 
 The [six-tool P0 results](docs/p0-results.md) compare all ten scenarios on Android and iOS, including reruns and external checks.
 
+[S18 layout change](docs/layout-change.md) compares the test maintenance needed after widening the login form margins.
+
 The [selection guide and comparison tables](docs/selection-guide.md) cover command timings, test size, diagnostics and the evidence for CI and AI integrations.
 
 | Workflow | Lowest Android P50 | Lowest iOS P50 |

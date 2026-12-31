@@ -33,6 +33,8 @@ For a reviewer tracing a single flow, Maestro keeps the launch and steps togethe
 
 ## What a change touches
 
+See [S18](layout-change.md) for a six-tool check of one form width change with stable identifiers and labels.
+
 These are static references in the test sources. Counts omit edits to the app itself. They describe the current layout and do not imply framework restrictions.
 
 | Change | Affected locations | Review implication |

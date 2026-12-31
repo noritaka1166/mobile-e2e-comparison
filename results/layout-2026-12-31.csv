@@ -1,0 +1,37 @@
+scenario,platform,tool,version,stage,case,case_status,outcome,detail
+S18,android,airtest,1.4.3,shared,code,1,failed,login_user image not found
+S18,android,airtest,1.4.3,shared,invalidCode,1,failed,login_user image not found
+S18,android,midscene,1.21.3,shared,code,0,passed,unchanged
+S18,android,midscene,1.21.3,shared,invalidCode,0,passed,unchanged
+S18,android,e2e,0.26.1,shared,code,0,passed,unchanged
+S18,android,e2e,0.26.1,shared,invalidCode,0,passed,unchanged
+S18,android,mobilewright,1.5.0,shared,code,0,passed,unchanged
+S18,android,mobilewright,1.5.0,shared,invalidCode,0,passed,unchanged
+S18,android,appium,3.9.1,shared,code,1,blocked,UiAutomation not connected
+S18,android,appium,3.9.1,shared,invalidCode,1,blocked,UiAutomation not connected
+S18,android,maestro,2.14.0,shared,code,1,blocked,driver startup timeout
+S18,android,maestro,2.14.0,shared,invalidCode,1,blocked,device server died on deviceInfo
+S18,ios,airtest,1.4.3,shared,code,1,failed,login_user image not found
+S18,ios,airtest,1.4.3,shared,invalidCode,1,failed,login_user image not found
+S18,ios,midscene,1.21.3,shared,code,0,passed,unchanged
+S18,ios,midscene,1.21.3,shared,invalidCode,0,passed,unchanged
+S18,ios,e2e,0.26.1,shared,code,0,passed,unchanged
+S18,ios,e2e,0.26.1,shared,invalidCode,0,passed,unchanged
+S18,ios,mobilewright,1.5.0,shared,code,0,passed,unchanged
+S18,ios,mobilewright,1.5.0,shared,invalidCode,0,passed,unchanged
+S18,ios,appium,3.9.1,shared,code,0,passed,unchanged
+S18,ios,appium,3.9.1,shared,invalidCode,0,passed,unchanged
+S18,ios,maestro,2.14.0,shared,code,0,passed,unchanged
+S18,ios,maestro,2.14.0,shared,invalidCode,0,passed,unchanged
+S18,android,appium,3.9.1,isolated,code,0,passed,unchanged
+S18,android,appium,3.9.1,isolated,invalidCode,0,passed,unchanged
+S18,android,maestro,2.14.0,isolated,code,0,passed,unchanged
+S18,android,maestro,2.14.0,isolated,invalidCode,0,passed,unchanged
+S18,android,airtest,1.4.3,isolated-frozen,code,1,failed,login_user image not found
+S18,android,airtest,1.4.3,isolated-frozen,invalidCode,1,failed,login_user image not found
+S18,android,airtest,1.4.3,isolated-refreshed,code,0,passed,regenerated five templates
+S18,android,airtest,1.4.3,isolated-refreshed,invalidCode,0,passed,regenerated five templates
+S18,ios,airtest,1.4.3,isolated-frozen,code,1,failed,login_user image not found
+S18,ios,airtest,1.4.3,isolated-frozen,invalidCode,1,failed,login_user image not found
+S18,ios,airtest,1.4.3,isolated-refreshed,code,0,passed,regenerated five templates
+S18,ios,airtest,1.4.3,isolated-refreshed,invalidCode,0,passed,regenerated five templates

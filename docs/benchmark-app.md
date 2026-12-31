@@ -27,7 +27,7 @@ A shared Flutter or React Native implementation would reduce duplicated UI code 
 | S15 | P1 | Change mock location and simulate supported special device capabilities | DEV-03, DEV-04 |
 | S16 | P0 | Intentionally fail a known assertion; inspect reports and artifacts | REP-01, REP-02 |
 | S17 | P1 | Repeat common scenarios concurrently across independent devices | PERF-04, CI-01 |
-| S18 | P1 | Apply benign layout change, rerun same checks and document required edits | DX-02, SEL-04 |
+| S18 | P1 | Apply a [login layout change](layout-change.md), rerun same checks and document required edits | DX-02, SEL-04 |
 | S19 | P1 | Execute an equivalent goal using live AI and cached replay, if supported | AI-01, AI-02, AI-03 |
 | S20 | P1 | Run a common scenario in a supported cloud device environment | CLD-01–CLD-05 |
 
