@@ -30,3 +30,7 @@ xcrun simctl launch --terminate-running-process booted org.mobilee2e.benchmark -
 Tap Fetch once. Seed 2 requests a 500 ms delay. Expect the count to change to 1, Loading to disappear and Loaded to appear. Inspect the Benchmark log for requested and elapsed delays. Do not use this manual check as a framework timing sample.
 
 Pass Android extras as strings with `--es` and iOS arguments with a single dash. S01 is the default. Use S06 with variant missing or disabled, S07 with base, color or shift, and S04 with a nonnegative 32-bit seed. S10 repeats S01 and S05 on each profile. S16 opens the login screen and requires a failing assertion in the test runner.
+
+## S11 · Embedded form
+
+Both builds include [hybrid.html](fixtures/hybrid.html). Use the S04 commands above with S11 and omit the seed. Choose Blue and submit to see Saved blue on the native screen. On a new launch, submit without changing the selection to see Saved red. The [S11 procedure](../docs/hybrid.md) uses BENCHMARK_OUT to preserve older builds. A separate Android output directory creates its own debug key, so install on a clean test device.

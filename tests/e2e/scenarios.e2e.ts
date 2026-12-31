@@ -10,6 +10,12 @@ test(scenario, async ({ screen, app }) => {
     await expect(byId(id)).toHaveText(text)
   }
   switch (scenario) {
+    case 'S11':
+      await byId('hybrid_open').tap()
+      await screen.getByText(/^Blue$/).tap()
+      await screen.getByText(/^Submit$/).tap()
+      await check('hybrid_result', 'Saved blue')
+      break
     case 'S02':
       await expect(screen.getByText(/^Open$/)).toHaveCount(2)
       await expect(screen.getByText(/^Open/)).toHaveCount(3)

@@ -1,0 +1,15 @@
+platform,tool,version,scenario,case,attempt,exit_code,outcome,native_result
+android,appium,3.9.1,S11,select-blue,1,0,passed,Saved blue
+android,maestro,2.14.0,S11,select-blue,1,0,passed,Saved blue
+android,e2e,0.26.1,S11,select-blue,1,0,passed,Saved blue
+android,mobilewright,1.5.0,S11,select-blue,1,0,passed,Saved blue
+android,airtest,1.4.3,S11,select-blue,1,0,passed,Saved blue
+android,midscene,1.21.3,S11,select-blue,1,0,passed,Saved blue
+android,midscene,1.21.3,S11,default-red,1,0,passed,Saved red
+ios,appium,3.9.1,S11,select-blue,1,0,passed,Saved blue
+ios,maestro,2.14.0,S11,select-blue,1,0,passed,Saved blue
+ios,e2e,0.26.1,S11,select-blue,1,0,passed,Saved blue
+ios,mobilewright,1.5.0,S11,select-blue,1,0,passed,Saved blue
+ios,airtest,1.4.3,S11,select-blue,1,0,passed,Saved blue
+ios,midscene,1.21.3,S11,select-blue,1,0,passed,Saved blue
+ios,midscene,1.21.3,S11,default-red,1,0,passed,Saved red

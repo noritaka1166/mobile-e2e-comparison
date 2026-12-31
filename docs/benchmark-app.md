@@ -4,7 +4,7 @@
 
 Use Kotlin with Android Views and Swift with UIKit for the first pair of apps. Standard controls let us inspect each platform's accessibility tree directly. Two implementations can drift, so both must pass the same [screen contract](baseline-v1.md) with the same [fixture](../apps/fixtures/baseline-v1.json) before framework measurements begin.
 
-A shared Flutter or React Native implementation would reduce duplicated UI code but introduce another layer between controls and platform selectors. Evaluate those variants as separate cohorts. See [build and launch instructions](../apps/README.md) for the Android APK and iOS Simulator app. Framework measurements are pending.
+A shared Flutter or React Native implementation would reduce duplicated UI code but introduce another layer between controls and platform selectors. Evaluate those variants as separate cohorts. See [build and launch instructions](../apps/README.md) for the Android APK and iOS Simulator app. See the [functional results](p0-results.md) and [S11 hybrid check](hybrid.md).
 
 ## Scenario inventory
 
@@ -20,7 +20,7 @@ A shared Flutter or React Native implementation would reduce duplicated UI code 
 | S08 | P0 | Enter Japanese, Latin text and emoji and assert exact stored value | LOC-01 |
 | S09 | P1 | Switch app/device locale; verify equivalent actions using stable IDs | LOC-02, LOC-03 |
 | S10 | P0 | Repeat S01/S05 on small/large phone and tablet without changing test logic | DISP-01, DISP-02 |
-| S11 | P1 | Open hybrid WebView, submit form, return to native screen | ACT-03 |
+| S11 | P1 | [Open hybrid WebView, submit form, return to native screen](hybrid.md) | ACT-03 |
 | S12 | P1 | Grant/deny permissions; verify app response and recovery | DEV-02 |
 | S13 | P1 | Open deep link, background and resume app; verify persistence | DEV-01, DEV-03 |
 | S14 | P1 | Rotate, switch dark mode, adjust text size; verify screen state | DEV-03, DISP-02 |

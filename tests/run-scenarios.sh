@@ -60,7 +60,7 @@ for CASE in "${cases[@]}"; do
       file=s01
       flow=s01
       ;;
-    S02|S03|S04|S05|S06-missing|S06-disabled|S07-base|S07-color|S07-shift|S08|S16)
+    S02|S03|S04|S05|S06-missing|S06-disabled|S07-base|S07-color|S07-shift|S08|S11|S16)
       SCENARIO=${CASE%%-*}
       if [[ "$CASE" == *-* ]]; then VARIANT=${CASE#*-}; fi
       if [[ "$CASE" == S16 ]]; then

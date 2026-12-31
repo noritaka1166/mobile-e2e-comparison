@@ -30,11 +30,11 @@ test('CI status and per-case logs survive a failing first case', async t => {
       for (const fail of ['', 'S02']) {
         const env = { ...process.env, PLATFORM: 'android', ANDROID_HOME: dir, DEVICE_ID: 'mock',
           REAL_NODE: process.execPath, MAESTRO_BIN: bin + '/maestro', FAIL: fail, SEED: '3' }
-        const run = spawnSync('bash', ['tests/run-scenarios.sh',tool,'S02','S03'], { cwd: dir, env, encoding: 'utf8' })
+        const run = spawnSync('bash', ['tests/run-scenarios.sh',tool,'S02','S03','S11'], { cwd: dir, env, encoding: 'utf8' })
         assert.equal(run.status, fail ? 1 : 0, run.stderr)
         const out = run.stdout.split('\n')[0]
-        assert.equal(readFileSync(out + '/status.txt','utf8'), 'S02 ' + (fail ? 5 : 0) + '\nS03 0\n')
-        for (const id of ['S02','S03']) assert.equal(readFileSync(out + '/' + id + '.log','utf8'), id + '\n')
+        assert.equal(readFileSync(out + '/status.txt','utf8'), 'S02 ' + (fail ? 5 : 0) + '\nS03 0\nS11 0\n')
+        for (const id of ['S02','S03','S11']) assert.equal(readFileSync(out + '/' + id + '.log','utf8'), id + '\n')
       }
     })
   }

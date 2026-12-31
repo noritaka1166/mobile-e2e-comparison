@@ -19,7 +19,8 @@ for filename in ('build.sh', *inputs[platform]):
     shutil.copy2(root / 'apps' / platform / filename, src)
 fixtures = work / 'apps/fixtures'
 fixtures.mkdir(exist_ok=True)
-shutil.copy2(root / 'apps/fixtures/baseline-v1.json', fixtures)
+for asset in ('baseline-v1.json', 'hybrid.html'):
+    shutil.copy2(root / 'apps/fixtures' / asset, fixtures)
 if platform == 'android':
     path = src / 'MainActivity.kt'
     anchor = '    private fun login() {'

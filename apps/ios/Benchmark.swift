@@ -1,4 +1,5 @@
 import UIKit
+import WebKit
 
 @main
 class App: UIResponder, UIApplicationDelegate {
@@ -78,6 +79,7 @@ class Screen: UIViewController, UITableViewDataSource, UITableViewDelegate {
         NSLog("Benchmark fixture=1 scenario=%@", scenario)
         switch scenario {
         case "S01", "S16": login(f.login)
+        case "S11": button("hybrid_open", "Open form") { [weak self] in self?.hybrid() }
         case "S02":
             let result = label("choice_result", "Pending")
             for (i, name) in ["a", "b", "c"].enumerated() {
@@ -164,6 +166,21 @@ class Screen: UIViewController, UITableViewDataSource, UITableViewDelegate {
         return item
     }
 
+    private func hybrid() {
+        clear()
+        guard let url = Bundle.main.url(forResource: "hybrid", withExtension: "html"),
+              let html = try? String(contentsOf: url, encoding: .utf8) else {
+            label("config_error", "Invalid configuration")
+            return
+        }
+        let web = WKWebView()
+        web.accessibilityIdentifier = "hybrid_web"
+        web.navigationDelegate = self
+        stack.addArrangedSubview(web)
+        web.heightAnchor.constraint(equalToConstant: 300).isActive = true
+        web.loadHTMLString(html, baseURL: URL(string: "https://fixture.invalid/"))
+    }
+
     private func login(_ spec: Fixture.Login) {
         let user = field("login_user", "User")
         let code = field("login_code", "Code")
@@ -228,5 +245,24 @@ class Screen: UIViewController, UITableViewDataSource, UITableViewDelegate {
         square.backgroundColor = UIColor(red: CGFloat(rgb >> 16)/255, green: CGFloat((rgb >> 8) & 255)/255,
                                          blue: CGFloat(rgb & 255)/255, alpha: 1)
         panel.addSubview(square)
+    }
+}
+
+extension Screen: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if action.navigationType == .other {
+            decisionHandler(.allow)
+            return
+        }
+        decisionHandler(.cancel)
+        guard action.navigationType == .formSubmitted, action.targetFrame?.isMainFrame == true,
+              let url = action.request.url, url.scheme == "https", url.host == "fixture.invalid",
+              url.path == "/save",
+              let color = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "color" })?.value,
+              ["red", "blue"].contains(color) else { return }
+        clear()
+        label("hybrid_result", "Saved " + color)
     }
 }

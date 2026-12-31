@@ -106,3 +106,7 @@ See Midscene.js [S01 and harness control](../docs/midscene-smoke.md), [S02–S05
 ## S18 · Login layout change
 
 The [layout study](../docs/layout-change.md) builds separate apps and reuses S01. The [Airtest wrapper](airtest/layout.py) requires the original S01 image directory so that calibration cannot hide an initial failure.
+
+## S11 · Native to WebView and back
+
+See the [S11 report and commands](../docs/hybrid.md) for all six implementations. The four-tool wrapper accepts S11 explicitly. It is excluded from the default S02–S05 batch. Airtest needs a new template output directory. Midscene.js also has a default-color control.

@@ -9,6 +9,9 @@ import android.util.Log
 import android.view.*
 import android.view.inputmethod.InputMethodManager
 import android.widget.*
+import android.webkit.WebView
+import android.webkit.WebResourceRequest
+import android.webkit.WebViewClient
 import org.json.JSONObject
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -64,6 +67,7 @@ class MainActivity : Activity() {
         }
         Log.i("Benchmark", "fixture=1 scenario=$scenario")
         when (scenario) {
+            "S11" -> button(R.id.hybrid_open, "Open form") { hybrid() }
             "S01", "S16" -> login()
             "S02" -> choices()
             "S03" -> {
@@ -94,6 +98,32 @@ class MainActivity : Activity() {
             else -> label(R.id.config_error, "Invalid configuration")
         }
     }
+    private fun hybrid() {
+        page.removeAllViews()
+        val web = add(WebView(this), R.id.hybrid_web)
+        web.layoutParams.height = dp(300)
+        web.settings.blockNetworkLoads = true
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                val url = request.url
+                if (request.isForMainFrame && url.scheme == "https" && url.host == "fixture.invalid" &&
+                    url.path == "/save") {
+                    val color = url.getQueryParameter("color")
+                    if (color == "red" || color == "blue") {
+                        view.post {
+                            page.removeAllViews()
+                            view.destroy()
+                            label(R.id.hybrid_result, "Saved $color")
+                        }
+                    }
+                }
+                return true
+            }
+        }
+        val html = assets.open("hybrid.html").bufferedReader().use { it.readText() }
+        web.loadDataWithBaseURL("https://fixture.invalid/", html, "text/html", "UTF-8", null)
+    }
+
     private fun login() {
         val login = fixture.getJSONObject("login")
         val user = field(R.id.login_user, "User")

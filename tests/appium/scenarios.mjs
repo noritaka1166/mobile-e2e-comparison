@@ -86,6 +86,26 @@ try {
         assert.equal(await request(await visible(id) + '/text'), expected)
       }
       break
+    case 'S11':
+      await tap('hybrid_open')
+      for (const label of ['Blue', 'Submit']) {
+        const selector = android ? "@text='" + label + "' or @content-desc='" + label + "'"
+          : "@label='" + label + "'"
+        const end = performance.now() + Number(process.env.DEADLINE)
+        let element
+        do {
+          const matches = await request('/elements', { using: 'xpath', value: '//*[' + selector + ']' })
+          if (matches.length) {
+            element = matches.at(-1)['element-6066-11e4-a52e-4f735466cecf']
+            break
+          }
+          await new Promise(resolve => setTimeout(resolve, 150))
+        } while (performance.now() < end)
+        assert(element, 'Missing ' + label)
+        await request('/element/' + element + '/click', {})
+      }
+      await visible('hybrid_result', 'Saved blue')
+      break
     case 'S16':
       await request(await visible('login_user') + '/value', { text: process.env.LOGIN_USER })
       await request(await visible('login_code') + '/value', { text: process.env.LOGIN_CODE })

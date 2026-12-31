@@ -137,6 +137,30 @@ Airtestについては、新しく用意した端末で変更前の画像をも�
 
 今回、6ツールとも操作手順のコードは修正せずに済みました。ただし、Airtestでは画像の更新が必要でした。テストコードの差分だけを数えると、この作業が見えません。5枚を一括で更新したため、最小で何枚の差し替えが必要かは未確認です。
 
+## WebViewのフォームはネイティブ画面から操作できるか
+
+ログインや決済の途中でWebViewが開くアプリでは、ツールの対応表で「WebView対応」に丸が付いていても、自分が使いたい操作までできるかが気になります。
+
+今回はアプリに小さなHTMLフォームを同梱しました。ネイティブ画面の「Open form」を押し、WebViewで色をRedからBlueに変えて送信します。アプリ側で送信先への遷移を受け取り、選択された値をネイティブ画面に表示します。
+
+たとえばMaestroでは、テストの操作部分をこう書きました。
+
+```yaml
+- tapOn:
+    id: ".*hybrid_open"
+- tapOn: "^Blue$"
+- tapOn: "^Submit$"
+- assertVisible:
+    id: ".*hybrid_result"
+    text: "Saved blue"
+```
+
+送信後に画面が閉じただけでは、選択が反映されたか分かりません。そこで初期値をRedにしておき、最後に「Saved blue」まで確認しました。
+
+結果は**6ツールとも両OSで合格**でした。Midscene.jsを使い、Blueを選ばずにそのまま送信する確認も別に実施しました。両OSとも「Saved red」と表示され、選択を省いた場合には本来のテストが通らないことを確認できました。
+
+今回のフォームは画面に公開されたラベルや画像から操作できました。HTMLのDOMを直接検索したり、WebDriverの操作対象をWebViewに切り替えたりする検証はしていません。実際の決済画面でiframeや外部サイトへの遷移がある場合は、その経路も個別に試す必要があります。
+
 ## 自分のアプリで試すなら
 
 最初に1本だけ書くなら、私は**誤ったコードでのログイン**を選びます。操作量が少なく、入力・送信・エラー表示・遷移していないことの確認まで試せるからです。次に、アプリでよく使う操作を1つ足します。
@@ -151,6 +175,7 @@ Airtestについては、新しく用意した端末で変更前の画像をも�
 
 [検証用リポジトリ](https://github.com/noritaka1166/mobile-e2e-comparison)に、ネイティブアプリとテストコード、ケース別の結果をまとめています。
 
-- [全10シナリオの機能比較](https://github.com/noritaka1166/mobile-e2e-comparison/blob/main/docs/p0-results.ja.md)
+- [基本10シナリオの機能比較](https://github.com/noritaka1166/mobile-e2e-comparison/blob/main/docs/p0-results.ja.md)
 - [実行時間のP50・P95と測定条件](https://github.com/noritaka1166/mobile-e2e-comparison/blob/main/docs/selection-guide.ja.md)
 - [ログイン画面変更の再現手順と結果](https://github.com/noritaka1166/mobile-e2e-comparison/blob/main/docs/layout-change.md)
+- [WebViewフォームの検証条件と結果](https://github.com/noritaka1166/mobile-e2e-comparison/blob/main/docs/hybrid.md)

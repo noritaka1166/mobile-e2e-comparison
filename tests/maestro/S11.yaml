@@ -1,0 +1,12 @@
+appId: org.mobilee2e.benchmark
+---
+- launchApp:
+    arguments:
+      scenario: S11
+- tapOn:
+    id: ".*hybrid_open"
+- tapOn: "^Blue$"
+- tapOn: "^Submit$"
+- assertVisible:
+    id: ".*hybrid_result"
+    text: "Saved blue"

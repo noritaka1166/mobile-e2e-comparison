@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -15,6 +16,10 @@ else:
     with urllib.request.urlopen("http://127.0.0.1:8100/source", timeout=15) as response:
         xml = json.load(response)["value"]
 
+hybrid = sys.argv[1:] == ["--hybrid"]
+prefixes = ("login_user", "login_code", "login_submit", "choice_", "delay",
+            "fetch_", "loading", "row_", "detail_", "blocked_",
+            "unicode_input", "unicode_save", "unicode_bytes", "unicode_value")
 result = {}
 for node in ET.fromstring(xml).iter():
     if android:
@@ -23,11 +28,12 @@ for node in ET.fromstring(xml).iter():
         if node.get("visible") != "true":
             continue
         key = node.get("name")
-    if key in ("home_title", "login_error"):
+    title = (node.get("text") or node.get("content-desc")) if android else node.get("label")
+    if hybrid and title in ("Blue", "Submit"):
+        key = title
+    if key in ("home_title", "login_error", "hybrid_result"):
         result[key] = node.get("text" if android else "label")
-    elif key and key.startswith(("login_user", "login_code", "login_submit", "choice_", "delay",
-                                 "fetch_", "loading", "row_", "detail_", "blocked_",
-                                 "unicode_input", "unicode_save", "unicode_bytes", "unicode_value")):
+    elif (hybrid and key in ("hybrid_open", "Blue", "Submit")) or (key and key.startswith(prefixes)):
         if android:
             x, y, right, bottom = map(int, re.findall(r"-?\d+", node.get("bounds")))
             w, h = right - x, bottom - y
